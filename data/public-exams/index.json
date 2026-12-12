@@ -29,6 +29,21 @@
       "year": 2021,
       "questionCount": 7,
       "totalMarks": 24
+    },
+    {
+      "year": 2020,
+      "questionCount": 7,
+      "totalMarks": 27
+    },
+    {
+      "year": 2019,
+      "questionCount": 6,
+      "totalMarks": 27
+    },
+    {
+      "year": 2018,
+      "questionCount": 8,
+      "totalMarks": 30
     }
   ]
 }

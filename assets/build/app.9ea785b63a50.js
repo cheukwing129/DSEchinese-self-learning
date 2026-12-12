@@ -9,7 +9,7 @@ const App = (() => {
 
   const cache = { curriculum: null, json: {}, scripts: {}, styles: {} };
   const UI_MODULES = Object.freeze({
-    publicExams: { script: "/assets/build/public-exams.e21c6b64e14a.js", style: "/assets/build/public-exams-style.c9b2901a5f07.css" },
+    publicExams: { script: "/assets/build/public-exams.f92db4d58601.js", style: "/assets/build/public-exams-style.cb0e6598f166.css" },
     content: "/assets/build/content-renderer.da13d77006a1.js",
     contentReader: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/reader-style.1911c761e7a5.css" },
     contentStudy: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/study-style.5921f103ff1e.css" },

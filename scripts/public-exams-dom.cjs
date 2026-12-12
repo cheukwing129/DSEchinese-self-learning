@@ -10,6 +10,7 @@ for(const entry of entries){
  assert.equal(data.totalMarks,data.questions.reduce((n,q)=>n+q.marks,0));
  assert.deepEqual(data.questions.map(q=>q.number),Array.from({length:entry.questionCount},(_,i)=>i+1));
  assert(data.questions.every(q=>q.question&&q.answer&&q.scoring&&q.texts.length&&!q.question.includes('乙部')));
+ for(const q of data.questions.filter(q=>q.questionTable)){assert(q.questionTable.headers.length>1);assert(q.questionTable.rows.every(row=>row.length===q.questionTable.headers.length));}
 }
 const base=process.env.EXAM_TEST_URL || 'http://127.0.0.1:4178/';
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,30));}throw Error('DOM wait timed out');}
@@ -23,6 +24,8 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   w.location.hash=`#/public-exams/${year}`;
   await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}`);
   assert.equal(d.querySelectorAll('.exam-question').length,questionCount);
+  const data=JSON.parse(fs.readFileSync(`data/public-exams/${year}.json`,'utf8'));
+  assert.equal(d.querySelectorAll('.exam-table').length,data.questions.filter(q=>q.questionTable).length);
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
   d.querySelector('#exam-toggle-answers').click();
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,questionCount);
