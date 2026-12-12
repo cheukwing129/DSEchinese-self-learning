@@ -11,7 +11,7 @@ const PublicExams = (() => {
   }
   function renderIndex(index) {
     App.setCrumb('公開試試題');
-    App.mount(`<section class="exam-archive"><p class="section-kicker">HKDSE · 指定閱讀篇章</p><h1 class="page-title">公開試試題</h1><p class="exam-intro">重溫甲部課文問答。先作答，再逐題展開答案與評分重點。</p><div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div></section>`);
+    App.mount(`<section class="exam-archive"><p class="section-kicker">HKDSE · 指定閱讀篇章</p><h1 class="page-title">公開試試題</h1><p class="exam-intro">重溫甲部課文問答。先作答，再逐題展開答案與評分重點。</p>${index.scopeNote ? `<p class="exam-note">${esc(index.scopeNote)}</p>` : ''}<div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div></section>`);
   }
   function renderYear(index, data) {
     App.setCrumb(`${data.year} · 公開試試題`);
