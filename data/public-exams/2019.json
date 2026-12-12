@@ -19,6 +19,32 @@
       "scoring": "每小題2分；概念欠準確或表達欠確切給1分，錯誤給0分。每小題錯別字最多扣1分。「須臾」不是整天或立刻；「衣」為動詞，不能答衣服；「躬」不是鞠躬。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "勸學",
+          "quote": "吾嘗終日而思矣，不如須臾之所學也……",
+          "target": "須臾",
+          "targetStart": 10,
+          "definition": "片刻／一會兒／短暫的時間。"
+        },
+        {
+          "part": "ii",
+          "text": "廉頗藺相如列傳",
+          "quote": "乃使其從者衣褐，懷其璧，從徑道亡……",
+          "target": "衣",
+          "targetStart": 5,
+          "definition": "穿／穿上。"
+        },
+        {
+          "part": "iii",
+          "text": "出師表",
+          "quote": "臣本布衣，躬耕於南陽……",
+          "target": "躬",
+          "targetStart": 5,
+          "definition": "親自／親身。"
+        }
       ]
     },
     {

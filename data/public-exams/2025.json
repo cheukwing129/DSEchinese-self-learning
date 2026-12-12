@@ -20,6 +20,40 @@
       "scoring": "每小題1分。「急」指逼迫，不能只答「急迫／急速」；「卑」指社會地位低下，並非品格卑劣；「志」是記述，不能只配詞作「志向」。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "魚我所欲也",
+          "quote": "今為所識窮乏者得我而為之，是亦不可以已乎？",
+          "target": "已",
+          "targetStart": 18,
+          "definition": "停止。"
+        },
+        {
+          "part": "ii",
+          "text": "廉頗藺相如列傳",
+          "quote": "大王必欲急臣，臣頭今與璧俱碎於柱矣！",
+          "target": "急",
+          "targetStart": 4,
+          "definition": "逼迫／脅迫。"
+        },
+        {
+          "part": "iii",
+          "text": "出師表",
+          "quote": "先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中……",
+          "target": "卑",
+          "targetStart": 5,
+          "definition": "社會地位低微。"
+        },
+        {
+          "part": "iv",
+          "text": "始得西山宴遊記",
+          "quote": "然後知吾嚮之未始遊，遊於是乎始，故為之文以志。",
+          "target": "志",
+          "targetStart": 21,
+          "definition": "記述／記下。"
+        }
       ]
     },
     {

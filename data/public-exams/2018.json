@@ -21,6 +21,48 @@
       "scoring": "每小題1分，共5分。須按語境解釋；「否」在此與「臧」相對，指不好，不是表示否定的「不」。本題答案依課文擬寫。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "逍遙遊",
+          "quote": "今子有大樹，患其無用。",
+          "target": "患",
+          "targetStart": 6,
+          "definition": "擔憂／憂慮。"
+        },
+        {
+          "part": "ii",
+          "text": "廉頗藺相如列傳",
+          "quote": "大王見臣列觀，禮節甚倨。",
+          "target": "倨",
+          "targetStart": 10,
+          "definition": "傲慢。"
+        },
+        {
+          "part": "iii",
+          "text": "出師表",
+          "quote": "陟罰臧否，不宜異同。",
+          "target": "否",
+          "targetStart": 3,
+          "definition": "不好／惡。"
+        },
+        {
+          "part": "iv",
+          "text": "師說",
+          "quote": "人非生而知之者，孰能無惑？",
+          "target": "孰",
+          "targetStart": 8,
+          "definition": "誰。"
+        },
+        {
+          "part": "v",
+          "text": "六國論",
+          "quote": "諸侯之所大患，固不在戰矣。",
+          "target": "固",
+          "targetStart": 7,
+          "definition": "本來／原本。"
+        }
       ]
     },
     {

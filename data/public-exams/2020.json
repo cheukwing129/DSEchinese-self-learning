@@ -19,6 +19,32 @@
       "scoring": "每小題2分；概念或表達欠準確給1分，錯誤給0分。每小題錯別字最多扣1分。「庸」不能譯作平庸、不必或竟然；要保留反問的語氣。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "岳陽樓記",
+          "quote": "屬予作文以記之。",
+          "target": "屬",
+          "targetStart": 0,
+          "definition": "囑咐／囑託。"
+        },
+        {
+          "part": "ii",
+          "text": "出師表",
+          "quote": "侍中、尚書、長史、參軍，此悉貞良死節之臣……",
+          "target": "悉",
+          "targetStart": 13,
+          "definition": "全部／全都。"
+        },
+        {
+          "part": "iii",
+          "text": "師說",
+          "quote": "吾師道也，夫庸知其年之先後生於吾乎？",
+          "target": "庸",
+          "targetStart": 6,
+          "definition": "何必／何須。"
+        }
       ]
     },
     {

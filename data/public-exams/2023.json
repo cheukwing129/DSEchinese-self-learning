@@ -18,6 +18,24 @@
       "scoring": "每小題2分。「惡」在此是疑問代詞，不能解作厭惡或惡劣；「嚮」通「向」，不能解作嚮往。「曾經」「從來」等表達欠精準。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "論仁、論孝、論君子",
+          "quote": "君子去仁，惡乎成名？",
+          "target": "惡",
+          "targetStart": 5,
+          "definition": "怎麼／怎。"
+        },
+        {
+          "part": "ii",
+          "text": "始得西山宴遊記",
+          "quote": "然後知吾嚮之未始遊，遊於是乎始……",
+          "target": "嚮",
+          "targetStart": 4,
+          "definition": "以往／從前。"
+        }
       ]
     },
     {
@@ -35,6 +53,15 @@
       ],
       "passageLines": [
         1
+      ],
+      "vocabulary": [
+        {
+          "part": "",
+          "text": "勸學",
+          "quote": "木直中繩，輮以為輪……",
+          "target": "中",
+          "targetStart": 2
+        }
       ]
     },
     {

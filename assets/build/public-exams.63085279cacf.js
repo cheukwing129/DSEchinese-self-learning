@@ -29,6 +29,7 @@ const PublicExams = (() => {
     return esc(text).replace(/【([^】]+)】/g, '<strong>【$1】</strong>').replace(/_{3,}|＿{3,}/g, '<span class="exam-blank">$&</span>');
   }
   function questionBody(q) {
+    if (q.vocabulary) return vocabularyBody(q);
     const blocks=[];
     const push=(kind,text)=>{
       const previous=blocks.at(-1);
@@ -55,8 +56,24 @@ const PublicExams = (() => {
   function answerParagraphs(text) {
     return text.split('\n').filter(t=>t.trim()).map(t=>`<p>${inlineText(t)}</p>`).join('');
   }
+  function vocabularyBody(q) {
+    const isChoice = q.types.includes('選擇（詞解）');
+    const items = q.vocabulary.map(item => {
+      const before = item.quote.slice(0,item.targetStart);
+      const after = item.quote.slice(item.targetStart+item.target.length);
+      return `<section class="exam-vocab-item"><div class="exam-vocab-heading">${item.part ? `<span class="exam-vocab-part">（${esc(item.part)}）</span>` : ''}<span>《${esc(item.text)}》</span></div><p class="exam-vocab-quote">${esc(before)}<strong class="exam-vocab-target">${esc(item.target)}</strong>${esc(after)}</p><div class="exam-vocab-task"><span>考問字詞</span><strong>${esc(item.target)}</strong>${isChoice ? '' : '<span class="exam-vocab-response">詞義：<span aria-label="作答橫線"></span></span>'}</div></section>`;
+    }).join('');
+    // Reuse the option renderer without repeating the original quote or legacy target notation.
+    const optionLines = q.question.split('\n').filter(line=>/^[A-D][.．、]/.test(line));
+    const options = isChoice ? questionBody({question:['',...optionLines].join('\n')}) : '';
+    return `<p class="exam-prompt-lead">${esc(q.question.split('\n')[0])}</p><div class="exam-vocabulary">${items}</div>${options}`;
+  }
+  function vocabularyAnswers(q) {
+    if (!q.vocabulary?.every(item=>item.definition)) return answerParagraphs(q.answer);
+    return `<dl class="exam-vocab-answers">${q.vocabulary.map(item=>`<div><dt>${item.part ? `<span>（${esc(item.part)}）</span>` : ''}<strong>${esc(item.target)}</strong></dt><dd>${esc(item.definition)}</dd></div>`).join('')}</dl>`;
+  }
   function questionCard(q, prefix = '', year = '') {
-    return `<article class="exam-question" id="exam-${prefix}q${q.number}" data-number="${q.number}"><header><div class="exam-question-heading"><p class="exam-question-kicker">${year ? `HKDSE ${year}` : 'HKDSE'} · 甲部</p><h2>第 ${q.number} 題</h2></div><span class="exam-marks">${q.marks}<small> 分</small></span></header><div class="exam-question-meta"><div class="exam-question-types">${(q.types||[]).map(t=>`<span class="exam-type" data-type="${esc(t)}">${esc(t)}</span>`).join('')}</div><p>${q.texts.map(t=>`《${esc(t)}》`).join(' · ')}</p></div><div class="exam-question-text"><div class="exam-prompt-content">${questionBody(q)}</div>${questionTable(q.questionTable)}</div><details class="exam-answer"><summary>查看答案與評分重點</summary><div class="exam-answer-body"><section class="exam-solution"><p class="section-kicker">${esc(q.answerLabel)}</p><div class="exam-solution-text">${answerParagraphs(q.answer)}</div></section><aside class="exam-marking-note"><h3>評分與作答重點</h3>${answerParagraphs(q.scoring)}</aside></div></details></article>`;
+    return `<article class="exam-question" id="exam-${prefix}q${q.number}" data-number="${q.number}"><header><div class="exam-question-heading"><p class="exam-question-kicker">${year ? `HKDSE ${year}` : 'HKDSE'} · 甲部</p><h2>第 ${q.number} 題</h2></div><span class="exam-marks">${q.marks}<small> 分</small></span></header><div class="exam-question-meta"><div class="exam-question-types">${(q.types||[]).map(t=>`<span class="exam-type" data-type="${esc(t)}">${esc(t)}</span>`).join('')}</div><p>${q.texts.map(t=>`《${esc(t)}》`).join(' · ')}</p></div><div class="exam-question-text"><div class="exam-prompt-content">${questionBody(q)}</div>${questionTable(q.questionTable)}</div><details class="exam-answer"><summary>查看答案與評分重點</summary><div class="exam-answer-body"><section class="exam-solution"><p class="section-kicker">${esc(q.answerLabel)}</p><div class="exam-solution-text">${vocabularyAnswers(q)}</div></section><aside class="exam-marking-note"><h3>評分與作答重點</h3>${answerParagraphs(q.scoring)}</aside></div></details></article>`;
   }
   function renderText(index, row, papers) {
     App.setCrumb(`${row.title} · 公開試試題`);

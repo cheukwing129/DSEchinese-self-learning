@@ -18,6 +18,24 @@
       "scoring": "每小題2分。「約」不是簡約，也不宜只籠統說困難；「去」的對象是莊子的言論，不能解作前往，或只說離去。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "論仁、論孝、論君子",
+          "quote": "不仁者，不可以久處約，不可以長處樂。",
+          "target": "約",
+          "targetStart": 9,
+          "definition": "貧困／窮困。"
+        },
+        {
+          "part": "ii",
+          "text": "逍遙遊",
+          "quote": "今子之言，大而無用，眾所同去也。",
+          "target": "去",
+          "targetStart": 13,
+          "definition": "拋棄／離棄。"
+        }
       ]
     },
     {

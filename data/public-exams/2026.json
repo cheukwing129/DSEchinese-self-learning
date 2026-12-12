@@ -19,6 +19,32 @@
       "scoring": "每小題1分。「疾」在此形容聲音，不是迅速；「卒」不是士兵或死亡。",
       "types": [
         "詞解"
+      ],
+      "vocabulary": [
+        {
+          "part": "i",
+          "text": "勸學",
+          "quote": "順風而呼，聲非加疾也，而聞者彰。",
+          "target": "疾",
+          "targetStart": 8,
+          "definition": "宏亮／洪亮。"
+        },
+        {
+          "part": "ii",
+          "text": "登樓",
+          "quote": "日暮聊為梁甫吟。",
+          "target": "聊",
+          "targetStart": 2,
+          "definition": "姑且。"
+        },
+        {
+          "part": "iii",
+          "text": "廉頗藺相如列傳",
+          "quote": "卒相與驩，為刎頸之交。",
+          "target": "卒",
+          "targetStart": 0,
+          "definition": "最後／終於。"
+        }
       ]
     },
     {
