@@ -1,7 +1,8 @@
 const {JSDOM,VirtualConsole}=require(process.env.JSDOM_PATH || 'jsdom');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const entries=JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8')).years;
+const index=JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8'));
+const entries=index.years;
 const total=entries.reduce((n,y)=>n+y.questionCount,0);
 for(const entry of entries){
  const data=JSON.parse(fs.readFileSync(`data/public-exams/${entry.year}.json`,'utf8'));
@@ -20,6 +21,32 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  const dom=await JSDOM.fromURL(base+'#/public-exams',{runScripts:'dangerously',resources:'usable',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){w.fetch=(p)=>fetch(new URL(p,base));w.scrollTo=()=>{};}});
  const w=dom.window,d=w.document;
  await until(()=>d.querySelectorAll('.exam-year-card').length===entries.length);
+ assert.equal(d.querySelectorAll('.exam-coverage-table tbody tr').length,16);
+ assert.equal(d.querySelectorAll('.exam-coverage-table thead th').length,entries.length+2);
+ const rows=[...d.querySelectorAll('.exam-coverage-table tbody tr')];
+ for(const [i,row] of index.coverage.entries()){
+  assert.equal(rows[i].querySelector('th').textContent,row.title);
+  for(const [j,entry] of entries.entries()){
+   const cell=rows[i].querySelectorAll('td')[j];
+   const expected=row.years[entry.year];
+   assert.equal(!!cell.querySelector('a'),!!expected);
+   if(expected){
+    assert.deepEqual([...cell.querySelectorAll('.exam-type')].map(t=>t.textContent),index.typeLegend.filter(t=>expected.some(q=>q.types.includes(t))));
+   }
+  }
+ }
+ // Mixed-format Q6 in 2020: only Yueyanglouji has a multiple-choice part.
+ assert.deepEqual(index.coverage.find(r=>r.id==='lunyu-renxiaojunzi').years[2020].find(q=>q.number===6).types,['問答']);
+ assert.deepEqual(index.coverage.find(r=>r.id==='yueyanglouji').years[2020].find(q=>q.number===6).types,['選擇']);
+ const matrixLinks=[...d.querySelectorAll('.exam-coverage-cell')].map(a=>({hash:a.getAttribute('href'),label:a.getAttribute('aria-label')}));
+ for(const link of matrixLinks){
+  w.location.hash=link.hash;
+  const [year,query]=link.hash.slice('#/public-exams/'.length).split('?');
+  const row=index.coverage.find(r=>r.id===new URLSearchParams(query).get('text'));
+  await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}` && row.examTitles.includes(d.querySelector('#exam-text-filter')?.value));
+  assert.deepEqual([...d.querySelectorAll('.exam-question:not([hidden])')].map(a=>Number(a.dataset.number)),row.years[year].map(q=>q.number));
+  assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
+ }
  for(const {year,questionCount} of entries){
   w.location.hash=`#/public-exams/${year}`;
   await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}`);
@@ -44,5 +71,5 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  w.location.hash='#/public-exams/2026';w.location.hash='#/';await until(()=>d.querySelectorAll('.chapter-card').length===16);
  await new Promise(r=>setTimeout(r,150));assert.equal(d.querySelectorAll('.chapter-card').length,16);
  assert.deepEqual(errors,[]);dom.window.close();
- console.log(`Passed: ${entries.length} years, ${total} questions, data validation, actual built app routes, answer toggles, filters, missing year, homepage and navigation race; no runtime errors.`);
+ console.log(`Passed: 16-text coverage table, ${matrixLinks.length} filtered matrix links, ${entries.length} years, ${total} questions, data validation, actual built app routes, answer toggles, filters, missing year, homepage and navigation race; no runtime errors.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});

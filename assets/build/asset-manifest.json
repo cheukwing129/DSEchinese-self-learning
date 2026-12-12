@@ -4,15 +4,15 @@
   "assets": {
     "publicExams": {
       "source": "js/public-exams.js",
-      "path": "/assets/build/public-exams.954d524accca.js",
-      "hash": "954d524accca",
-      "sha256": "954d524accca2e4017eda66eb5ed8afb9dca12211e3d7180e5b301022109e391"
+      "path": "/assets/build/public-exams.30a8b0f00a67.js",
+      "hash": "30a8b0f00a67",
+      "sha256": "30a8b0f00a67a63894e25247ac99560144afc9562f5c68ebfc8e7e53fd3525de"
     },
     "publicExamsStyle": {
       "source": "css/public-exams.css",
-      "path": "/assets/build/public-exams-style.cb0e6598f166.css",
-      "hash": "cb0e6598f166",
-      "sha256": "cb0e6598f16684879bc138c2f7b2ae598dc8ad607fe317a98123217a1e459f11"
+      "path": "/assets/build/public-exams-style.2d242625a369.css",
+      "hash": "2d242625a369",
+      "sha256": "2d242625a369b6632cf200dfecd5259ebb63bcbb52a10accc82e07aac8de1bab"
     },
     "style": {
       "source": "css/style.css",
@@ -64,9 +64,9 @@
     },
     "app": {
       "source": "js/app.js",
-      "path": "/assets/build/app.a37a32341174.js",
-      "hash": "a37a32341174",
-      "sha256": "a37a323411743f84f1095f221954dfa8c01a84f8c81db5258cdd09552b0b933f"
+      "path": "/assets/build/app.cdacfecc7389.js",
+      "hash": "cdacfecc7389",
+      "sha256": "cdacfecc738984dad0994b0a09d3067652f803c2b51a476c58995c06f577f78c"
     },
     "content": {
       "source": "js/content-renderer.js",
