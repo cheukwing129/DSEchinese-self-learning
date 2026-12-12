@@ -108,7 +108,28 @@ const PublicExams = (() => {
   }
   function renderIndex(index) {
     App.setCrumb('公開試試題');
-    App.mount(`<section class="exam-archive"><p class="section-kicker">HKDSE · 指定閱讀篇章</p><h1 class="page-title">公開試試題</h1><p class="exam-intro">重溫甲部課文問答。先作答，再逐題展開答案與評分重點。</p>${index.scopeNote ? `<p class="exam-note">${esc(index.scopeNote)}</p>` : ''}${coverageTable(index)}${textPracticeCards(index)}<h2 class="exam-practice-title">按年份練習</h2><div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div></section>`);
+    const views = [
+      ['按篇章練習', textPracticeCards(index)],
+      ['按年份練習', `<h2 class="exam-practice-title">按年份練習</h2><div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div>`],
+      ['歷年出題統計', coverageTable(index)]
+    ];
+    App.mount(`<section class="exam-archive">
+      <p class="section-kicker">HKDSE · 指定閱讀篇章</p>
+      <h1 class="page-title">公開試試題</h1>
+      <p class="exam-intro">先作答，再逐題展開答案與評分重點。</p>
+      <div class="exam-views" role="group" aria-label="試題瀏覽方式">
+        ${views.map(([name],i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="exam-view-${i}">${name}</button>`).join('')}
+      </div>
+      ${views.map(([,content],i)=>`<div id="exam-view-${i}" ${i?'hidden':''}>${content}</div>`).join('')}
+      ${index.scopeNote ? `<p class="exam-note">${esc(index.scopeNote)}</p>` : ''}
+    </section>`);
+    const buttons = document.querySelectorAll('.exam-views button');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+      });
+    }));
   }
   function renderYear(index, data) {
     App.setCrumb(`${data.year} · 公開試試題`);

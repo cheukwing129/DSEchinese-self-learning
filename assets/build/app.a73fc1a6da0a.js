@@ -9,14 +9,14 @@ const App = (() => {
 
   const cache = { curriculum: null, json: {}, scripts: {}, styles: {} };
   const UI_MODULES = Object.freeze({
-    publicExams: { script: "/assets/build/public-exams.f919cf48406c.js", style: "/assets/build/public-exams-style.2f591ee95054.css" },
-    content: "/assets/build/content-renderer.da13d77006a1.js",
-    contentReader: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/reader-style.1911c761e7a5.css" },
-    contentStudy: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/study-style.5921f103ff1e.css" },
-    contentProgress: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
+    publicExams: { script: "/assets/build/public-exams.1367e4037598.js", style: "/assets/build/public-exams-style.9af623a6494d.css" },
+    content: "/assets/build/content-renderer.05ae52d52973.js",
+    contentReader: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/reader-style.b03d0aede321.css" },
+    contentStudy: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/study-style.5921f103ff1e.css" },
+    contentProgress: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
     progressAnalytics: "/assets/build/progress-analytics.2de6dccfcf75.js",
     textSearch: { script: "/assets/build/text-search.ca52c572a42b.js", style: "/assets/build/text-search-style.0e093f6960d5.css" },
-    questions: { script: "/assets/build/question-engine.686482b85cc0.js", style: "/assets/build/questions-style.e930aab33a7a.css" },
+    questions: { script: "/assets/build/question-engine.686482b85cc0.js", style: "/assets/build/questions-style.69b94a742f77.css" },
     memorisation: "/assets/build/memorisation-engine.049cad9a7a0f.js"
   });
 

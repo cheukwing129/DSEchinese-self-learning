@@ -77,6 +77,16 @@ try {
   await page.locator(".reader-shell").waitFor({ state: "visible", timeout: 5000 });
   await page.locator(".reader-comfort-panel").waitFor({ state: "visible", timeout: 5000 });
 
+  const original = await page.locator(".text-passage").allTextContents();
+  await page.locator('[data-mode="plain"]').click();
+  check(await page.locator(".reader-passage .term, .reader-passage .para-summary").count() === 0, "plain reading hides all glosses and summaries");
+  await page.locator('[data-mode="review"]').click();
+  await page.locator(".review-glosses > summary").first().click();
+  check(await page.locator(".review-glosses details summary").first().isVisible(), "review should offer self-check prompts");
+  await page.locator('[data-mode="study"]').click();
+  check(await page.locator(".text-passage .term").count() > 0, "study restores clickable words");
+  check(JSON.stringify(original) === JSON.stringify(await page.locator(".text-passage").allTextContents()), "switching modes preserves the passage");
+
   const baseline = await page.locator(".text-passage").first().evaluate((el) => {
     const style = getComputedStyle(el);
     return { fontSize: parseFloat(style.fontSize), lineHeight: parseFloat(style.lineHeight) };

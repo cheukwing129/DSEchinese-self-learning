@@ -25,12 +25,12 @@
   <meta name="twitter:description" content="文脈 · DSE 指定文言篇章。" />
   <meta name="twitter:image" content="https://dsechinese-self-learning.pages.dev/assets/brand/wenmai-share.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"文脈","url":"https://dsechinese-self-learning.pages.dev/","description":"DSE 中文指定文言經典自學平台","applicationCategory":"EducationalApplication","inLanguage":"zh-Hant-HK","isAccessibleForFree":true}</script>
-  <link rel="stylesheet" href="/assets/build/style.b2b22d7598cb.css" />
+  <link rel="stylesheet" href="/assets/build/style.f711e8aa7259.css" />
   <link rel="stylesheet" href="/css/choice-chinese-entry.css" />
   <style>@media (max-width:600px){.header-nav-link{min-height:44px}}</style>
   <script defer src="/assets/build/progress.f09c9221e4cd.js"></script>
   <script defer src="/assets/build/router.9119a4cb77c2.js"></script>
-  <script defer src="/assets/build/app.6a97ae015c70.js"></script>
+  <script defer src="/assets/build/app.a73fc1a6da0a.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#app-main">跳到主要內容</a>
@@ -534,22 +534,22 @@
 
       const plan = quickStudyPlan(candidates[0]);
       const signature = `${plan.unitId}|${plan.mode}|${plan.steps.map((step) => `${step.minutes}:${step.path}`).join("|")}`;
-      let panel = actionGrid.querySelector("[data-quick-study-panel]");
+      let panel = document.querySelector("[data-quick-study-panel]");
       if (panel?.dataset.quickStudySignature === signature) return;
       if (!panel) {
-        panel = document.createElement("section");
+        panel = document.createElement("details");
         panel.className = "card quick-study-panel";
         panel.dataset.quickStudyPanel = "true";
         panel.style.cssText = "grid-column:1/-1;margin:0;padding:22px 24px;border-color:rgba(23,73,64,.12);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(231,241,237,.78));box-shadow:0 14px 34px rgba(31,48,43,.06);";
-        actionGrid.appendChild(panel);
+        actionGrid.parentElement.appendChild(panel);
       }
       panel.dataset.quickStudySignature = signature;
       panel.dataset.quickStudyUnit = plan.unitId;
       panel.dataset.quickStudyMode = plan.mode;
       panel.innerHTML = `
+        <summary>10 分鐘快速溫習</summary>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:15px;">
           <div style="min-width:0;flex:1 1 420px;">
-            <p class="section-kicker" style="margin:0 0 5px;">10 分鐘快速溫習</p>
             <h2 style="margin:0;font-family:var(--font-display);font-size:25px;font-weight:650;line-height:1.25;">約 10 分鐘，先處理《${plan.title.replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]))}》</h2>
             <p style="margin:8px 0 0;color:var(--color-ink-soft);font-size:13px;line-height:1.75;">${plan.reason.replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]))}</p>
           </div>

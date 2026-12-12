@@ -4,27 +4,27 @@
   "assets": {
     "publicExams": {
       "source": "js/public-exams.js",
-      "path": "/assets/build/public-exams.f919cf48406c.js",
-      "hash": "f919cf48406c",
-      "sha256": "f919cf48406cda316cb10bb5291eb81e74db150c3dfc3409dfc184db30bbe4ae"
+      "path": "/assets/build/public-exams.1367e4037598.js",
+      "hash": "1367e4037598",
+      "sha256": "1367e40375983bc3f0602066bc4150304d3c3d2af4ace378e4aee5a07ed33258"
     },
     "publicExamsStyle": {
       "source": "css/public-exams.css",
-      "path": "/assets/build/public-exams-style.2f591ee95054.css",
-      "hash": "2f591ee95054",
-      "sha256": "2f591ee950549d164728dc6af73e49c8068040bc7669576834719c389b411693"
+      "path": "/assets/build/public-exams-style.9af623a6494d.css",
+      "hash": "9af623a6494d",
+      "sha256": "9af623a6494d498d26f69425cf80d91a2f894fb5fb8b2a2f52c6ebb4a619d937"
     },
     "style": {
       "source": "css/style.css",
-      "path": "/assets/build/style.b2b22d7598cb.css",
-      "hash": "b2b22d7598cb",
-      "sha256": "b2b22d7598cb776d1502aa058958acd5de5b3ca020b039dd89a26f6990c5baaa"
+      "path": "/assets/build/style.f711e8aa7259.css",
+      "hash": "f711e8aa7259",
+      "sha256": "f711e8aa7259e5662991ec56074bdf75bf83bff3b091a3a6b66c9c5914f18481"
     },
     "readerStyle": {
       "source": "css/style.css",
-      "path": "/assets/build/reader-style.1911c761e7a5.css",
-      "hash": "1911c761e7a5",
-      "sha256": "1911c761e7a57cdc8fd2699b54f96af0a508c4f211b0e9075daf474c9dc2e8f4"
+      "path": "/assets/build/reader-style.b03d0aede321.css",
+      "hash": "b03d0aede321",
+      "sha256": "b03d0aede32197afe496e91dba6881c90017004aba9b117aa18692fa4b1c4a91"
     },
     "studyStyle": {
       "source": "css/style.css",
@@ -40,9 +40,9 @@
     },
     "questionsStyle": {
       "source": "css/style.css",
-      "path": "/assets/build/questions-style.e930aab33a7a.css",
-      "hash": "e930aab33a7a",
-      "sha256": "e930aab33a7accdd8d23dfb41ae18223240c0d4a9c5caa451f7c5e0e90f13bfb"
+      "path": "/assets/build/questions-style.69b94a742f77.css",
+      "hash": "69b94a742f77",
+      "sha256": "69b94a742f77d5a198bdc7b77bcc29e8d0c81ebca9abfb06462b38379e15a4de"
     },
     "progress": {
       "source": "js/progress.js",
@@ -64,15 +64,15 @@
     },
     "app": {
       "source": "js/app.js",
-      "path": "/assets/build/app.6a97ae015c70.js",
-      "hash": "6a97ae015c70",
-      "sha256": "6a97ae015c706c374da07614d892349fe98ebc49ee905e4c1bdb35622329eb10"
+      "path": "/assets/build/app.a73fc1a6da0a.js",
+      "hash": "a73fc1a6da0a",
+      "sha256": "a73fc1a6da0a615decf5687bfd50799195d4702a42b6729e867d9a03a2082e29"
     },
     "content": {
       "source": "js/content-renderer.js",
-      "path": "/assets/build/content-renderer.da13d77006a1.js",
-      "hash": "da13d77006a1",
-      "sha256": "da13d77006a1e8eb0543cba57cc94bc043208a2840cb12a128672faf8db86121"
+      "path": "/assets/build/content-renderer.05ae52d52973.js",
+      "hash": "05ae52d52973",
+      "sha256": "05ae52d52973cdce338300696c8dfd28793c81390337fbc094c2a24be7cef6d1"
     },
     "questions": {
       "source": "js/question-engine.js",

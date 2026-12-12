@@ -20,10 +20,16 @@ const entries = JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8'
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'#/public-exams');
+      await page.locator('.exam-text-card').first().waitFor();
+      assert.equal(await page.locator('.exam-year-card:visible').count(),0);
+      await page.getByRole('button',{name:'歷年出題統計'}).click();
+      assert.equal(await page.locator('.exam-coverage-table tbody tr:visible').count(),16);
+      await page.getByRole('button',{name:'按年份練習'}).click();
       await page.locator('.exam-year-card').first().waitFor();
       assert.equal(await page.locator('.exam-year-card').count(),entries.length);
       for (const {year,questionCount} of entries) {
         await page.goto(base+`#/public-exams/${year}`);
+        await page.locator(".exam-archive .page-title", {hasText:String(year)}).waitFor();
         await page.locator('.exam-question').first().waitFor();
         assert.equal(await page.locator('.exam-question').count(),questionCount);
         assert.equal(await page.locator('.exam-answer[open]').count(),0);
@@ -48,10 +54,10 @@ const entries = JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8'
       assert(await page.locator('main a[href="#/public-exams"]').count());
       await page.goto(base+'#/public-exams/2025');
       await page.locator('.exam-question').first().waitFor();
-      await page.screenshot({path:`/workspace/scratch/c5a8a3cfabc2/tmp/exams-${width}.png`,fullPage:false});
+      await page.screenshot({path:`${require('node:os').tmpdir()}/exams-${width}.png`,fullPage:false});
       assert.deepEqual(errors,[]);
       await page.close();
     }
-    console.log('Passed: data, all three years, answer toggles, filters, unknown year, home, mobile overflow, runtime errors.');
+    console.log('Passed: data, all archive years, answer toggles, filters, unknown year, home, mobile overflow, runtime errors.');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

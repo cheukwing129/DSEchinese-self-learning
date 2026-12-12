@@ -97,7 +97,7 @@
   margin: 0 0 22px;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(21px, 2.3vw, 28px);
+  font-size: clamp(19px, 2vw, 23px);
   font-weight: 620;
   line-height: 1.55;
   letter-spacing: -.025em;
@@ -323,7 +323,7 @@
   .question-surface-head { margin-bottom: 20px; }
   .question-surface .q-meta-row { gap: 5px; }
   .question-surface .tag { padding: 4px 7px; font-size: 9px; }
-  .question-surface .q-stem { font-size: 22px; line-height: 1.58; }
+  .question-surface .q-stem { font-size: 19px; line-height: 1.58; }
   .question-surface .option-item { min-height: 56px; padding: 12px 43px 12px 12px; border-radius: 15px; font-size: 14px; }
   .question-action-zone {
     position: sticky;

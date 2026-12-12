@@ -1621,6 +1621,61 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .home-curriculum .map-card.chapter-card,.home-curriculum .chapter-card .map-arrow {transition:none!important;}
 }
 
+#app-main .section-kicker,#app-main .unit-feature-kicker {font-size:13px;letter-spacing:.06em}
+#app-main .unit-feature h2 {font-size:clamp(22px,2.4vw,27px)}
+#app-main .unit-feature p,#app-main .unit-support-card .module-desc {font-size:15px;line-height:1.65;opacity:1}
+#app-main .unit-support-card .module-name {font-size:19px}
+#app-main .home-curriculum .chapter-grid-heading {flex-direction:row;align-items:baseline;justify-content:space-between;gap:6px}
+@media(max-width:680px){
+  #app-header .header-nav {max-width:100%;margin:auto;flex-wrap:wrap;justify-content:center;gap:2px}
+  #app-header .header-nav-link {font-size:13px;padding:0 6px}
+  #app-header .header-inner {gap:3px;padding:5px 6px}
+  #app-main .home-simple-head {margin-top:0}
+}
+@media(max-width:360px){
+  #app-header .header-nav-link {padding:0 3px;font-size:12px}
+}
+/* Keep the four shortcuts together above the illustrated directory. */
+#app-main .home-simple-head {margin:12px 0 16px;padding-bottom:12px}
+#app-main .home-simple-head .page-title,#app-main .unit-simple-head .unit-title {font-size:clamp(27px,3vw,34px);line-height:1.35}
+#app-main .home-action-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#app-main .home-action-card {min-width:0;min-height:0;padding:15px 16px;border-radius:17px;gap:6px}
+.home-action-grid .home-action-title {font-size:20px;line-height:1.4;margin:0}
+.home-action-grid .home-action-secondary {display:flex;flex-direction:column}
+.home-action-grid .home-action-secondary>div:last-child {display:flex;flex-direction:column;flex:1;gap:7px}
+.home-action-grid .home-action-symbol,.home-action-grid .home-choice-chinese-desc,.home-curriculum .chapter-grid-heading .section-kicker {display:none}
+.home-action-grid .home-action-eyebrow,.home-action-grid .home-action-meta {font-size:13px;margin:0}
+.home-action-grid .home-action-button {padding:7px 12px;font-size:15px;min-height:40px}
+.home-action-grid .home-text-link {margin-top:auto;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+#app-main .home-choice-chinese-card {padding:10px 16px;align-items:center;flex-wrap:nowrap;gap:12px}
+#app-main .home-choice-chinese-symbol {flex:0 0 38px;width:38px;height:38px}
+#app-main .home-choice-chinese-title {font-size:18px}
+#app-main .home-choice-chinese-copy {flex:1}
+#app-main .home-choice-chinese-action {margin:0;font-size:14px;padding:7px 10px}
+#app-main .home-choice-chinese-kicker {font-size:13px;color:#306554}
+#app-main .home-curriculum .map-card.chapter-card {min-height:210px}
+#app-main .chapter-era,#app-main .chapter-grid-heading-aside,#app-main .chapter-card .map-author {font-size:14px;color:#526673}
+#app-main .chapter-caption,#app-main .chapter-card .map-group {font-size:13px;color:#835f30}
+#app-main .chapter-card .badge {font-size:13px}
+#app-main .quick-study-panel {margin-top:24px!important;padding:15px 20px!important}
+.quick-study-panel summary {font-size:18px;font-weight:700;cursor:pointer}
+.quick-study-panel[open] summary {margin-bottom:16px}
+.quick-study-panel :is(small,span,p) {font-size:14px!important;color:#405967!important}
+@media(max-width:960px){
+  #app-main .home-action-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #app-main .home-action-card {padding:12px}
+  .home-action-grid .home-action-title {font-size:18px}
+}
+@media(max-width:600px){
+  .home-action-grid :is(.home-action-eyebrow,.home-action-meta),#app-main .home-choice-chinese-kicker {display:none}
+  #app-main .home-action-primary .home-action-eyebrow {display:block}
+  #app-main .home-action-primary .home-action-title {font-size:16px}
+  #app-main .home-action-card {padding:10px;justify-content:center}
+  #app-main .home-action-secondary>div:last-child {justify-content:space-between}
+  #app-main .home-text-link {font-size:14px;line-height:1.5}
+  #app-main .home-curriculum .map-card.chapter-card {min-height:165px}
+}
+
 /* ===== Quiz UI 2.0: focused answering workspace ===== */
 .quiz-shell {
   width: min(100%, 920px);
@@ -1720,7 +1775,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin: 0 0 22px;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(21px, 2.3vw, 28px);
+  font-size: clamp(19px, 2vw, 23px);
   font-weight: 620;
   line-height: 1.55;
   letter-spacing: -.025em;
@@ -1946,7 +2001,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .question-surface-head { margin-bottom: 20px; }
   .question-surface .q-meta-row { gap: 5px; }
   .question-surface .tag { padding: 4px 7px; font-size: 9px; }
-  .question-surface .q-stem { font-size: 22px; line-height: 1.58; }
+  .question-surface .q-stem { font-size: 19px; line-height: 1.58; }
   .question-surface .option-item { min-height: 56px; padding: 12px 43px 12px 12px; border-radius: 15px; font-size: 14px; }
   .question-action-zone {
     position: sticky;
@@ -2880,6 +2935,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .reader-note-button { text-align: left; max-width: 100%; overflow-wrap: anywhere; line-height: 1.8; }
 .reader-source-note { font-size: 12px; line-height: 1.8; color: var(--color-ink-soft); }
 .reader-source-note a { display: block; }
+
+.reader-shell .reader-hero {padding:8px 0 14px;margin-bottom:12px;gap:14px}
+.reader-shell .reader-work-title {font-size:clamp(26px,3vw,34px);line-height:1.35;margin:5px 0}
+.reader-shell .reader-work-author {font-size:16px;margin:0}
+.reader-shell .reader-intro,.reader-sidebar-heading .section-kicker,
+.reader-shell[data-mode="plain"] :is(.reader-legend,.reader-study-note),
+.reader-shell[data-reader-focus="true"] .read-modes {display:none}
+.reader-shell .reader-paper {padding:clamp(16px,2.6vw,32px)}
+.reader-shell .reader-paper-head {padding-bottom:14px}
+.reader-shell .reader-section-title {font-size:24px}
+.reader-shell .reader-paragraph-block {padding-top:16px}
+.reader-shell .reader-paper .para-summary p,.reader-shell .annotation-explanation {font-size:17px;line-height:1.85}
+.reader-shell :is(.reader-paragraph-meta,.reader-legend p,.reader-step,.reader-hero-stats span,.reader-nav-label) {font-size:14px;color:#455e6b}
+.reader-shell .reader-nav .is-active .reader-nav-label {color:inherit}
+.read-modes {display:flex;gap:8px;margin:0 0 16px}
+.read-modes button {font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--color-border);padding:8px 20px;background:white;color:#193a56}
+.read-modes [aria-pressed=true] {background:#193a56;color:white}
+.review-glosses {padding:12px 16px;background:#f4f7fa;margin:14px 0;border-radius:12px;line-height:1.85}
+.review-glosses summary {cursor:pointer;color:#193a56;font-weight:650;padding:5px 0}
+.review-glosses details {border-top:1px solid #d3dfe5;padding:4px 0}
+@media(min-width:1024px){
+  .reader-shell:not([data-reader-focus="true"]) .reader-layout {grid-template-columns:minmax(0,7fr) minmax(260px,3fr);gap:28px}
+  .reader-shell .reader-sidebar {grid-column:2;grid-row:1;align-self:stretch}
+  .reader-shell .reader-sidebar-sticky {position:sticky;top:90px;max-height:calc(100dvh - 110px);overflow:auto;padding:0 8px 10px}
+  .reader-shell .reader-paper {grid-column:1;grid-row:1}
+}
+.reader-shell .annotation-popover.reader-docked {position:relative;inset:auto;width:100%;max-width:none;max-height:45vh;overflow:auto;margin:0 0 16px;padding:18px;box-shadow:0 3px 14px #193a5612}
+@media(max-width:1023px){
+  .reader-shell .reader-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+  .reader-shell .reader-sidebar-sticky {position:static}
+  .reader-shell :is(.reader-hero-stats,.reader-legend,.reader-sidebar-heading) {display:none}
+  .reader-shell .reader-nav {display:flex;overflow:auto;gap:8px}
+  .reader-shell .reader-nav button {width:auto;flex:none}
+  .reader-shell .reader-comfort-panel {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px}
+  .reader-shell .reader-comfort-heading {display:none}
+  .reader-shell .reader-stepper {flex:1 1 154px;margin:0;grid-template-columns:minmax(28px,1fr) 36px 46px 36px;gap:2px}
+  .reader-shell .reader-hero {padding:0 0 6px;margin:0 0 8px}
+  .reader-shell .reader-hero-copy .section-kicker {display:none}
+  .reader-shell .reader-page-title {margin:0}
+  .reader-shell .reader-work-title {margin:2px 0}
+  .reader-shell .reader-paper-head {padding-bottom:6px}
+  .reader-shell .reader-paragraph-block {padding-top:10px}
+  .reader-shell .reader-audio-wrap {margin:6px 0 0}
+  .reader-shell .read-modes {margin-bottom:10px}
+  .reader-shell #reader-focus-toggle {width:auto;flex:auto}
+}
 
 /* ===== Content Study UI 2.0: words / comprehension / analysis / theme ===== */
 .study-page-shell {

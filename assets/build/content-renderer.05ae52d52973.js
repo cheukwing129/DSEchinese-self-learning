@@ -349,9 +349,18 @@ const ContentRenderer = (() => {
       return { html, notes };
     }
 
+    let mode = "study";
     function passageHTML(paragraphs) {
       return paragraphs.map((p, index) => {
-        const annotationCount = paragraphTerms(p).length;
+        if (mode === "plain") {
+          return `<article class="reader-paragraph-block" data-paragraph-id="${esc(p.id)}"><p class="text-passage">${esc(p.text)}</p></article>`;
+        }
+        const terms = paragraphTerms(p);
+        const annotationCount = terms.length;
+        const review = mode === "review" && terms.length ? `<details class="review-glosses">
+          <summary>字詞與句式自測（${terms.length}）</summary>
+          ${terms.map(a => `<details><summary>${a.kind === "sentence" ? "句式 · " : ""}${esc(a.term)}</summary>${esc(a.explanation)}</details>`).join("")}
+        </details>` : "";
         const passage = paragraphHTML(p);
         const label = paragraphLabel(p);
         return `
@@ -361,7 +370,7 @@ const ContentRenderer = (() => {
               ${annotationCount ? `<span>${annotationCount} 處字詞及句式注釋</span>` : `<span>純讀原文</span>`}
             </div>
             <p class="text-passage">${passage.html}</p>
-            ${passage.notes}
+            ${review || passage.notes}
             <div class="para-summary">
               <span class="para-summary-label">${paragraphs.length > 1 ? `${esc(label)} · 段意` : "段意"}</span>
               <p>${esc(p.summary)}</p>
@@ -390,6 +399,11 @@ const ContentRenderer = (() => {
             </div>
           </header>
 
+          <div class="read-modes" role="group" aria-label="閱讀模式">
+            <button type="button" data-mode="plain" aria-pressed="false">純讀</button>
+            <button type="button" data-mode="study" aria-pressed="true">學習</button>
+            <button type="button" data-mode="review" aria-pressed="false">溫習</button>
+          </div>
           <div class="reader-layout">
             <aside class="reader-sidebar" aria-label="閱讀工具">
               <div class="reader-sidebar-sticky">
@@ -427,6 +441,13 @@ const ContentRenderer = (() => {
         </div>
         ${App.footerNav(unitId, unit.title)}
       `);
+      const modes = document.querySelectorAll(".read-modes button");
+      modes.forEach(button => button.addEventListener("click", () => {
+        mode = button.dataset.mode;
+        modes.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        document.querySelector(".reader-shell").dataset.mode = mode;
+        updateContent();
+      }));
       updateContent();
     }
 
@@ -442,6 +463,7 @@ const ContentRenderer = (() => {
     }
 
     function updateContent() {
+      document.querySelector(".reader-sidebar .annotation-popover")?.remove();
       const group = groups[activeIndex];
       const navSlot = document.getElementById("text-nav-slot");
       const passage = document.getElementById("reader-passage");
@@ -507,6 +529,20 @@ const ContentRenderer = (() => {
       ${readings ? `<div class="reading">${readings}</div>` : ""}
       <div class="annotation-explanation">${App.escapeHTML(anno.explanation)}</div>
     `;
+    const tools = document.querySelector('.reader-shell:not([data-reader-focus="true"]) .reader-sidebar-sticky');
+    if (tools && window.matchMedia("(min-width: 1024px)").matches) {
+      pop.classList.add("reader-docked");
+      tools.prepend(pop);
+      tools.scrollTop = 0;
+      pop.querySelector(".annotation-close").addEventListener("click", closeDock);
+      pop.addEventListener("keydown", e => { if (e.key === "Escape") closeDock(); });
+      function closeDock() {
+        pop.remove();
+        evt.target.focus({ preventScroll: true });
+      }
+      pop.focus({ preventScroll: true });
+      return;
+    }
     document.body.appendChild(backdrop);
     document.body.appendChild(pop);
 
