@@ -2,10 +2,11 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.EXAM_TEST_URL || 'http://127.0.0.1:4178/';
+const entries = JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8')).years;
 (async () => {
-  for (const year of [2024,2025,2026]) {
+  for (const {year,questionCount} of entries) {
     const data = JSON.parse(fs.readFileSync(`data/public-exams/${year}.json`, 'utf8'));
-    assert.equal(data.questions.length, 8);
+    assert.equal(data.questions.length, questionCount);
     assert.equal(data.totalMarks, data.questions.reduce((n,q) => n + q.marks,0));
     assert(data.questions.every(q => q.question && q.answer && q.scoring));
   }
@@ -20,23 +21,23 @@ const base = process.env.EXAM_TEST_URL || 'http://127.0.0.1:4178/';
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'#/public-exams');
       await page.locator('.exam-year-card').first().waitFor();
-      assert.equal(await page.locator('.exam-year-card').count(),3);
-      for (const year of [2026,2025,2024]) {
+      assert.equal(await page.locator('.exam-year-card').count(),entries.length);
+      for (const {year,questionCount} of entries) {
         await page.goto(base+`#/public-exams/${year}`);
         await page.locator('.exam-question').first().waitFor();
-        assert.equal(await page.locator('.exam-question').count(),8);
+        assert.equal(await page.locator('.exam-question').count(),questionCount);
         assert.equal(await page.locator('.exam-answer[open]').count(),0);
         await page.locator('#exam-toggle-answers').click();
-        assert.equal(await page.locator('.exam-answer[open]').count(),8);
+        assert.equal(await page.locator('.exam-answer[open]').count(),questionCount);
         await page.locator('#exam-toggle-answers').click();
         assert.equal(await page.locator('.exam-answer[open]').count(),0);
         await page.locator('.exam-answer summary').first().click();
         assert.equal(await page.locator('.exam-answer[open]').count(),1);
         const select=page.locator('#exam-text-filter');
         await select.selectOption({index:1});
-        assert((await page.locator('.exam-question:visible').count())<8);
+        assert((await page.locator('.exam-question:visible').count())<questionCount);
         await select.selectOption('');
-        assert.equal(await page.locator('.exam-question:visible').count(),8);
+        assert.equal(await page.locator('.exam-question:visible').count(),questionCount);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       }
       await page.goto(base+'#/public-exams/1999');

@@ -14,6 +14,21 @@
       "year": 2024,
       "questionCount": 8,
       "totalMarks": 21
+    },
+    {
+      "year": 2023,
+      "questionCount": 8,
+      "totalMarks": 24
+    },
+    {
+      "year": 2022,
+      "questionCount": 6,
+      "totalMarks": 24
+    },
+    {
+      "year": 2021,
+      "questionCount": 7,
+      "totalMarks": 24
     }
   ]
 }
