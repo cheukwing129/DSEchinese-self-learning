@@ -29,7 +29,9 @@
           "quote": "今子有大樹，患其無用。",
           "target": "患",
           "targetStart": 6,
-          "definition": "擔憂／憂慮。"
+          "definition": "擔憂／憂慮。",
+          "marks": 1,
+          "scoring": ""
         },
         {
           "part": "ii",
@@ -37,7 +39,9 @@
           "quote": "大王見臣列觀，禮節甚倨。",
           "target": "倨",
           "targetStart": 10,
-          "definition": "傲慢。"
+          "definition": "傲慢。",
+          "marks": 1,
+          "scoring": ""
         },
         {
           "part": "iii",
@@ -45,7 +49,9 @@
           "quote": "陟罰臧否，不宜異同。",
           "target": "否",
           "targetStart": 3,
-          "definition": "不好／惡。"
+          "definition": "不好／惡。",
+          "marks": 1,
+          "scoring": "「否」與「臧」相對，指不好，不是表示否定的「不」。"
         },
         {
           "part": "iv",
@@ -53,7 +59,9 @@
           "quote": "人非生而知之者，孰能無惑？",
           "target": "孰",
           "targetStart": 8,
-          "definition": "誰。"
+          "definition": "誰。",
+          "marks": 1,
+          "scoring": ""
         },
         {
           "part": "v",
@@ -61,9 +69,12 @@
           "quote": "諸侯之所大患，固不在戰矣。",
           "target": "固",
           "targetStart": 7,
-          "definition": "本來／原本。"
+          "definition": "本來／原本。",
+          "marks": 1,
+          "scoring": ""
         }
-      ]
+      ],
+      "vocabularyScoring": "每小題1分，須按語境解釋。"
     },
     {
       "number": 2,

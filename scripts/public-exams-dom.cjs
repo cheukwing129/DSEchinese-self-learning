@@ -5,6 +5,21 @@ const index=JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8'));
 const entries=index.years;
 const total=entries.reduce((n,y)=>n+y.questionCount,0);
 const normalizeText=text=>text.replace(/\s/g,'');
+function assertVocabularyScope(root,row,year){
+ const paper=JSON.parse(fs.readFileSync(`data/public-exams/${year}.json`,'utf8'));
+ for(const q of paper.questions.filter(q=>q.vocabulary&&q.texts.some(t=>row.examTitles.includes(t)))){
+  const article=root.querySelector(`.exam-question[data-number="${q.number}"]`);
+  const expected=q.vocabulary.filter(item=>row.examTitles.includes(item.text));
+  assert.deepEqual([...article.querySelectorAll('.exam-vocab-target')].map(el=>el.textContent),expected.map(item=>item.target));
+  assert.deepEqual([...article.querySelectorAll('.exam-vocab-heading>span:last-child')].map(el=>el.textContent),expected.map(item=>`《${item.text}》`));
+  assert.equal(Number(article.querySelector('.exam-marks').textContent.replace(/\D/g,'')),expected.reduce((n,item)=>n+item.marks,0));
+  if(q.types.includes('詞解'))assert.deepEqual([...article.querySelectorAll('.exam-vocab-answers dd')].map(el=>el.textContent),expected.map(item=>item.definition));
+  if(expected.length<q.vocabulary.length){
+   assert(article.querySelector('.exam-scope-note'));
+   assert.equal(normalizeText([...article.querySelectorAll('.exam-marking-note p')].map(p=>p.textContent).join('')),normalizeText([q.vocabularyScoring,...expected.map(item=>item.scoring)].filter(Boolean).join('')));
+  }
+ }
+}
 for(const entry of entries){
  const data=JSON.parse(fs.readFileSync(`data/public-exams/${entry.year}.json`,'utf8'));
  assert.equal(data.questions.length,entry.questionCount);
@@ -16,6 +31,7 @@ for(const entry of entries){
  for(const q of data.questions.filter(q=>q.questionTable)){assert(q.questionTable.headers.length>1);assert(q.questionTable.rows.every(row=>row.length===q.questionTable.headers.length));}
  for(const q of data.questions)if(q.passageLines){assert(q.passageLines.every(i=>Number.isInteger(i)&&q.question.split('\n')[i]?.trim()),'Passage indices must refer to existing nonempty question lines');}
  for(const q of data.questions)if(q.vocabulary){
+  assert.equal(q.vocabulary.reduce((sum,item)=>sum+item.marks,0),q.marks);
   for(const item of q.vocabulary){
    assert.equal(item.quote.slice(item.targetStart,item.targetStart+item.target.length),item.target);
    assert(q.texts.includes(item.text));
@@ -62,6 +78,7 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   const row=index.coverage.find(r=>r.id===new URLSearchParams(query).get('text'));
   await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}` && row.examTitles.includes(d.querySelector('#exam-text-filter')?.value));
   assert.deepEqual([...d.querySelectorAll('.exam-question:not([hidden])')].map(a=>Number(a.dataset.number)),row.years[year].map(q=>q.number));
+  assertVocabularyScope(d,row,year);
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
  }
  for(const row of index.coverage){
@@ -74,7 +91,10 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   assert.equal(d.querySelectorAll('.exam-question').length,expected.reduce((n,[,qs])=>n+qs.length,0));
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
   assert.equal(new Set([...d.querySelectorAll('.exam-question')].map(q=>q.id)).size,d.querySelectorAll('.exam-question').length);
-  for(const section of d.querySelectorAll('.exam-text-year'))assert.deepEqual([...section.querySelectorAll('.exam-question')].map(q=>Number(q.dataset.number)),row.years[section.dataset.year].map(q=>q.number));
+  for(const section of d.querySelectorAll('.exam-text-year')){
+   assert.deepEqual([...section.querySelectorAll('.exam-question')].map(q=>Number(q.dataset.number)),row.years[section.dataset.year].map(q=>q.number));
+   assertVocabularyScope(section,row,section.dataset.year);
+  }
   const toggle=d.querySelector('#exam-text-toggle-answers');toggle.click();
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,d.querySelectorAll('.exam-answer').length);
   const select=d.querySelector('#exam-year-filter');select.selectedIndex=1;select.dispatchEvent(new w.Event('change'));
@@ -128,9 +148,12 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   const select=d.querySelector('#exam-text-filter');select.selectedIndex=1;select.dispatchEvent(new w.Event('change'));
   const visible=[...d.querySelectorAll('.exam-question')].filter(a=>!a.hidden);
   assert(visible.length>0&&visible.length<questionCount);
+  const row=index.coverage.find(row=>row.examTitles.includes(select.value));
+  assertVocabularyScope(d,row,year);
   d.querySelector('#exam-toggle-answers').click();assert(visible.every(a=>a.querySelector('details').open));
   select.value='';select.dispatchEvent(new w.Event('change'));
   assert.equal(d.querySelectorAll('.exam-question[hidden]').length,0);
+  for(const q of data.questions.filter(q=>q.vocabulary))assert.equal(d.querySelector(`#exam-q${q.number} .exam-marks`).textContent.replace(/\D/g,''),String(q.marks));
  }
  w.location.hash='#/public-exams/1999';await until(()=>d.querySelector('.is-not-found'));
  w.location.hash='#/';await until(()=>d.querySelectorAll('.chapter-card').length===16);

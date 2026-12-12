@@ -27,7 +27,9 @@
           "quote": "屬予作文以記之。",
           "target": "屬",
           "targetStart": 0,
-          "definition": "囑咐／囑託。"
+          "definition": "囑咐／囑託。",
+          "marks": 2,
+          "scoring": ""
         },
         {
           "part": "ii",
@@ -35,7 +37,9 @@
           "quote": "侍中、尚書、長史、參軍，此悉貞良死節之臣……",
           "target": "悉",
           "targetStart": 13,
-          "definition": "全部／全都。"
+          "definition": "全部／全都。",
+          "marks": 2,
+          "scoring": ""
         },
         {
           "part": "iii",
@@ -43,9 +47,12 @@
           "quote": "吾師道也，夫庸知其年之先後生於吾乎？",
           "target": "庸",
           "targetStart": 6,
-          "definition": "何必／何須。"
+          "definition": "何必／何須。",
+          "marks": 2,
+          "scoring": "「庸」不能譯作平庸、不必或竟然；要保留反問的語氣。"
         }
-      ]
+      ],
+      "vocabularyScoring": "每小題2分；概念或表達欠準確給1分，錯誤給0分。每小題錯別字最多扣1分。"
     },
     {
       "number": 2,

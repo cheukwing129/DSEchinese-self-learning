@@ -27,7 +27,9 @@
           "quote": "自余為僇人，居是州，恒惴慄。",
           "target": "是",
           "targetStart": 7,
-          "definition": "這／此。"
+          "definition": "這／此。",
+          "marks": 1,
+          "scoring": "「是」是代詞，不可解作「在／於」。"
         },
         {
           "part": "ii",
@@ -35,7 +37,9 @@
           "quote": "六國互喪，率賂秦耶？",
           "target": "率",
           "targetStart": 5,
-          "definition": "全部／都。"
+          "definition": "全部／都。",
+          "marks": 1,
+          "scoring": "「率」解作「全都」，不宜加上原字沒有的因果關係。"
         },
         {
           "part": "iii",
@@ -43,9 +47,12 @@
           "quote": "多情應笑我，早生華髮。",
           "target": "華",
           "targetStart": 8,
-          "definition": "花白。"
+          "definition": "花白。",
+          "marks": 1,
+          "scoring": "「華」指頭髮花白，不是潔白或蒼白。"
         }
-      ]
+      ],
+      "vocabularyScoring": "每小題1分，詞義須配合原句。"
     },
     {
       "number": 2,
