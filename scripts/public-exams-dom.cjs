@@ -24,6 +24,9 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  assert.equal(d.querySelectorAll('.exam-coverage-table tbody tr').length,16);
  assert.equal(d.querySelectorAll('.exam-coverage-table thead th').length,entries.length+2);
  const rows=[...d.querySelectorAll('.exam-coverage-table tbody tr')];
+ assert.equal(d.querySelectorAll('.exam-text-card').length,16);
+ const practiceTitles=[...d.querySelectorAll('.exam-practice-title')].map(h=>h.textContent);
+ assert.deepEqual(practiceTitles,['按篇章練習','按年份練習']);
  for(const [i,row] of index.coverage.entries()){
   assert.equal(rows[i].querySelector('th').textContent,row.title);
   for(const [j,entry] of entries.entries()){
@@ -47,6 +50,26 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   assert.deepEqual([...d.querySelectorAll('.exam-question:not([hidden])')].map(a=>Number(a.dataset.number)),row.years[year].map(q=>q.number));
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
  }
+ for(const row of index.coverage){
+  w.location.hash=`#/public-exams/text/${encodeURIComponent(row.id)}`;
+  await until(()=>d.querySelector('h1')?.textContent===row.title);
+  const expected=Object.entries(row.years).sort((a,b)=>Number(b[0])-Number(a[0]));
+  assert.deepEqual([...d.querySelectorAll('.exam-text-year')].map(s=>s.dataset.year),expected.map(([year])=>year));
+  assert.equal(d.querySelectorAll('.exam-question').length,expected.reduce((n,[,qs])=>n+qs.length,0));
+  assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
+  assert.equal(new Set([...d.querySelectorAll('.exam-question')].map(q=>q.id)).size,d.querySelectorAll('.exam-question').length);
+  for(const section of d.querySelectorAll('.exam-text-year'))assert.deepEqual([...section.querySelectorAll('.exam-question')].map(q=>Number(q.dataset.number)),row.years[section.dataset.year].map(q=>q.number));
+  const toggle=d.querySelector('#exam-text-toggle-answers');toggle.click();
+  assert.equal(d.querySelectorAll('.exam-answer[open]').length,d.querySelectorAll('.exam-answer').length);
+  const select=d.querySelector('#exam-year-filter');select.selectedIndex=1;select.dispatchEvent(new w.Event('change'));
+  assert.equal(d.querySelectorAll('.exam-text-year:not([hidden])').length,1);
+  toggle.click();
+  assert.equal(d.querySelectorAll('.exam-text-year:not([hidden]) .exam-answer[open]').length,0);
+  assert.equal(d.querySelectorAll('.exam-text-year[hidden] .exam-answer[open]').length,d.querySelectorAll('.exam-text-year[hidden] .exam-answer').length);
+  select.value='';select.dispatchEvent(new w.Event('change'));
+  assert.equal(d.querySelectorAll('.exam-text-year[hidden]').length,0);
+ }
+ w.location.hash='#/public-exams/text/missing';await until(()=>d.querySelector('.is-not-found'));
  for(const {year,questionCount} of entries){
   w.location.hash=`#/public-exams/${year}`;
   await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}`);
@@ -68,8 +91,11 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  w.location.hash='#/public-exams/1999';await until(()=>d.querySelector('.is-not-found'));
  w.location.hash='#/';await until(()=>d.querySelectorAll('.chapter-card').length===16);
  assert(d.querySelector('main a[href="#/public-exams"]'));
+ assert.equal(d.querySelectorAll('.home-action-grid').length,1);
+ assert.equal(d.querySelectorAll('.home-action-grid > article').length,4);
+ assert.deepEqual([...d.querySelectorAll('.home-action-grid > article a')].slice(1).map(a=>a.getAttribute('href')),['#/overview','#/search','#/public-exams']);
  w.location.hash='#/public-exams/2026';w.location.hash='#/';await until(()=>d.querySelectorAll('.chapter-card').length===16);
  await new Promise(r=>setTimeout(r,150));assert.equal(d.querySelectorAll('.chapter-card').length,16);
  assert.deepEqual(errors,[]);dom.window.close();
- console.log(`Passed: 16-text coverage table, ${matrixLinks.length} filtered matrix links, ${entries.length} years, ${total} questions, data validation, actual built app routes, answer toggles, filters, missing year, homepage and navigation race; no runtime errors.`);
+ console.log(`Passed: 16 chapter practice pages and four ordered home cards, 16-text coverage table, ${matrixLinks.length} filtered matrix links, ${entries.length} years, ${total} questions, data validation, actual built app routes, answer toggles, filters, missing year, homepage and navigation race; no runtime errors.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});

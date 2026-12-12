@@ -381,12 +381,10 @@ const App = (() => {
           <div><p class="home-action-eyebrow">原句與字義比較</p><h2 class="home-action-title">跨篇章字詞搜尋</h2>
           <a class="home-text-link" href="#/search">選篇搜尋原文 <span aria-hidden="true">→</span></a></div>
         </article>
-      </section>
-      <section class="home-action-grid" aria-label="公開試練習">
         <article class="home-action-card home-action-secondary">
           <div class="home-action-symbol" aria-hidden="true">試</div>
           <div><p class="home-action-eyebrow">歷年 DSE · 甲部課文問答</p><h2 class="home-action-title">公開試試題</h2>
-          <a class="home-text-link" href="#/public-exams">按年份查看題目與答案 <span aria-hidden="true">→</span></a></div>
+          <a class="home-text-link" href="#/public-exams">按篇章或年份練習 <span aria-hidden="true">→</span></a></div>
         </article>
       </section>
       <section class="home-curriculum" aria-labelledby="curriculum-title">
@@ -628,6 +626,15 @@ const App = (() => {
         loadJSONCached("data/public-exams/index.json"), loadUIModules(["publicExams"])
       ]);
       if (!Router.isCurrentNavigation(navigationId)) return;
+      if (params.unitId) {
+        const row = index.coverage.find(item => item.id === params.unitId);
+        if (!row) { renderNotFound(Router.currentPath()); return; }
+        const years = index.years.filter(entry => row.years[entry.year]);
+        const papers = await Promise.all(years.map(entry => loadJSONCached(`data/public-exams/${entry.year}.json`)));
+        if (!Router.isCurrentNavigation(navigationId)) return;
+        PublicExams.renderText(index, row, papers);
+        return;
+      }
       if (!params.year) { PublicExams.renderIndex(index); return; }
       if (!index.years.some(y => String(y.year) === params.year)) {
         renderNotFound(Router.currentPath()); return;
@@ -644,6 +651,7 @@ const App = (() => {
     Router.register("/", pageHome);
     Router.register("/public-exams", pagePublicExams);
     Router.register("/public-exams/:year", pagePublicExams);
+    Router.register("/public-exams/text/:unitId", pagePublicExams);
     Router.register("/overview", pageOverview);
     Router.register("/search", pageTextSearch);
     Router.register("/overview/retry/:ability", pageCrossUnitRetry);

@@ -19,14 +19,44 @@ const PublicExams = (() => {
       return `<td><a class="exam-coverage-cell" href="#/public-exams/${y.year}?text=${encodeURIComponent(row.id)}" aria-label="${esc(row.title)}，${y.year}年，${esc(labels.join('、'))}，第${questions.map(q => q.number).join('、')}題">${tags(labels)}<small>第 ${questions.map(q => q.number).join('、')} 題</small></a></td>`;
     }).join('')}<td class="exam-coverage-total">${Object.keys(row.years).length}<small> / ${index.years.length} 年</small></td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">每年涉及篇數</th>${index.years.map(y => `<td class="exam-coverage-total">${index.coverage.filter(row => row.years[y.year]).length}<small> 篇</small></td>`).join('')}<td class="exam-coverage-total">—</td></tr></tfoot></table></div></section>`;
   }
+  function textPracticeCards(index) {
+    return `<section class="exam-text-practice" aria-labelledby="exam-text-practice-title"><h2 id="exam-text-practice-title" class="exam-practice-title">按篇章練習</h2><p class="exam-intro">集中重溫同一篇章的歷年試題，按年份排列，逐題查看答案。</p><div class="exam-grid exam-text-grid">${index.coverage.map(row => {
+      const count = Object.values(row.years).reduce((sum, qs) => sum + qs.length, 0);
+      return `<a class="exam-text-card" href="#/public-exams/text/${encodeURIComponent(row.id)}"><h3>${esc(row.title)}</h3><span>${Object.keys(row.years).length} 年 · ${count} 題</span><strong>按篇章練習 →</strong></a>`;
+    }).join('')}</div></section>`;
+  }
+  function questionCard(q, prefix = '') {
+    return `<article class="exam-question" id="exam-${prefix}q${q.number}" data-number="${q.number}"><header><h2>第 ${q.number} 題</h2><span class="exam-marks">${q.marks} 分</span></header><div class="exam-question-text">${lines(q.question)}${questionTable(q.questionTable)}</div><details class="exam-answer"><summary>查看答案與評分重點</summary><div class="exam-answer-body"><p class="section-kicker">${esc(q.answerLabel)}</p><div>${lines(q.answer)}</div><h3>評分與作答重點</h3><p>${lines(q.scoring)}</p></div></details></article>`;
+  }
+  function renderText(index, row, papers) {
+    App.setCrumb(`${row.title} · 公開試試題`);
+    const groups = papers.map(p => ({...p, questions:p.questions.filter(q => q.texts.some(t => row.examTitles.includes(t)))}));
+    const count = groups.reduce((sum,p) => sum+p.questions.length,0);
+    App.mount(`<section class="exam-archive"><a class="home-text-link" href="#/public-exams">← 公開試試題總覽</a><p class="section-kicker">HKDSE · 按篇章練習</p><h1 class="page-title">${esc(row.title)}</h1><p class="exam-intro">${groups.length} 年 · ${count} 題 · 歷年甲部試題</p><p class="exam-note">涉及多篇的題目保留完整題幹及答案，所列分值為整題分值，可能包含其他篇章的分題。</p><div class="exam-toolbar"><label for="exam-year-filter">按年份篩選 <select id="exam-year-filter"><option value="">全部年份</option>${groups.map(p => `<option value="${p.year}">${p.year}</option>`).join('')}</select></label><button type="button" class="btn btn-secondary" id="exam-text-toggle-answers">展開全部答案</button></div><p id="exam-text-count" role="status">顯示 ${count} 題</p>${groups.map(p => `<section class="exam-text-year" data-year="${p.year}" aria-labelledby="exam-year-${p.year}"><div class="exam-coverage-heading"><h2 id="exam-year-${p.year}">${p.year} 年</h2><a class="home-text-link" href="#/public-exams/${p.year}?text=${encodeURIComponent(row.id)}">查看該年試題 →</a></div><p class="exam-note">${esc(p.answerNote)}</p>${p.questions.map(q => questionCard(q,`${p.year}-`)).join('')}<details class="exam-sources"><summary>${p.year} 資料來源</summary><ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details></section>`).join('')}</section>`);
+    const filter=document.getElementById('exam-year-filter');
+    const toggle=document.getElementById('exam-text-toggle-answers');
+    const sections=[...document.querySelectorAll('.exam-text-year')];
+    const visibleAnswers=()=>sections.filter(s=>!s.hidden).flatMap(s=>[...s.querySelectorAll('.exam-answer')]);
+    const sync=()=>{toggle.textContent=visibleAnswers().every(a=>a.open)?'收起全部答案':'展開全部答案';};
+    filter.addEventListener('change',()=>{
+      sections.forEach(s=>{s.hidden=!!filter.value && s.dataset.year!==filter.value;});
+      document.getElementById('exam-text-count').textContent=`顯示 ${visibleAnswers().length} 題`;
+      sync();
+    });
+    toggle.addEventListener('click',()=>{
+      const answers=visibleAnswers(),open=!answers.every(a=>a.open);
+      answers.forEach(a=>{a.open=open;});sync();
+    });
+    document.querySelectorAll('.exam-answer').forEach(a=>a.addEventListener('toggle',sync));
+  }
   function renderIndex(index) {
     App.setCrumb('公開試試題');
-    App.mount(`<section class="exam-archive"><p class="section-kicker">HKDSE · 指定閱讀篇章</p><h1 class="page-title">公開試試題</h1><p class="exam-intro">重溫甲部課文問答。先作答，再逐題展開答案與評分重點。</p>${index.scopeNote ? `<p class="exam-note">${esc(index.scopeNote)}</p>` : ''}${coverageTable(index)}<h2 class="exam-practice-title">按年份練習</h2><div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div></section>`);
+    App.mount(`<section class="exam-archive"><p class="section-kicker">HKDSE · 指定閱讀篇章</p><h1 class="page-title">公開試試題</h1><p class="exam-intro">重溫甲部課文問答。先作答，再逐題展開答案與評分重點。</p>${index.scopeNote ? `<p class="exam-note">${esc(index.scopeNote)}</p>` : ''}${coverageTable(index)}${textPracticeCards(index)}<h2 class="exam-practice-title">按年份練習</h2><div class="exam-grid">${index.years.map(y => `<a class="exam-year-card" href="#/public-exams/${y.year}"><span class="section-kicker">香港中學文憑考試</span><h2>${y.year}</h2><p>甲部 · 指定閱讀篇章</p><span>${y.questionCount} 題 · 原始分值 ${y.totalMarks} 分</span><strong>查看題目 →</strong></a>`).join('')}</div></section>`);
   }
   function renderYear(index, data) {
     App.setCrumb(`${data.year} · 公開試試題`);
     const texts = [...new Set(data.questions.flatMap(q => q.texts))];
-    App.mount(`<section class="exam-archive"><a class="home-text-link" href="#/public-exams">← 全部年份</a><p class="section-kicker">HKDSE ${data.year} · 甲部</p><h1 class="page-title">公開試試題 · ${data.year}</h1><p class="exam-intro">指定閱讀篇章 · ${data.questions.length} 題 · 原始分值 ${data.totalMarks} 分（佔全卷 ${data.weightPercent}%）</p>${nav(index.years,data.year)}<p class="exam-note">${esc(data.answerNote)}</p><div class="exam-toolbar"><label for="exam-text-filter">按篇章篩選 <select id="exam-text-filter"><option value="">全部篇章</option>${texts.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label><button type="button" class="btn btn-secondary" id="exam-toggle-answers">展開全部答案</button></div><p id="exam-count" role="status">顯示 ${data.questions.length} 題</p><div id="exam-questions">${data.questions.map(q=>`<article class="exam-question" id="exam-q${q.number}" data-number="${q.number}"><header><h2>第 ${q.number} 題</h2><span class="exam-marks">${q.marks} 分</span></header><div class="exam-question-text">${lines(q.question)}${questionTable(q.questionTable)}</div><details class="exam-answer"><summary>查看答案與評分重點</summary><div class="exam-answer-body"><p class="section-kicker">${esc(q.answerLabel)}</p><div>${lines(q.answer)}</div><h3>評分與作答重點</h3><p>${lines(q.scoring)}</p></div></details></article>`).join('')}</div><details class="exam-sources"><summary>資料來源</summary><ul>${data.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details><p class="exam-note">試題版權屬香港考試及評核局。原始分值與佔全卷比例分開列示，並非將甲部改作30分。</p></section>`);
+    App.mount(`<section class="exam-archive"><a class="home-text-link" href="#/public-exams">← 全部年份</a><p class="section-kicker">HKDSE ${data.year} · 甲部</p><h1 class="page-title">公開試試題 · ${data.year}</h1><p class="exam-intro">指定閱讀篇章 · ${data.questions.length} 題 · 原始分值 ${data.totalMarks} 分（佔全卷 ${data.weightPercent}%）</p>${nav(index.years,data.year)}<p class="exam-note">${esc(data.answerNote)}</p><div class="exam-toolbar"><label for="exam-text-filter">按篇章篩選 <select id="exam-text-filter"><option value="">全部篇章</option>${texts.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label><button type="button" class="btn btn-secondary" id="exam-toggle-answers">展開全部答案</button></div><p id="exam-count" role="status">顯示 ${data.questions.length} 題</p><div id="exam-questions">${data.questions.map(q=>questionCard(q)).join('')}</div><details class="exam-sources"><summary>資料來源</summary><ul>${data.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details><p class="exam-note">試題版權屬香港考試及評核局。原始分值與佔全卷比例分開列示，並非將甲部改作30分。</p></section>`);
     const filter = document.getElementById('exam-text-filter');
     const toggle = document.getElementById('exam-toggle-answers');
     const articles = [...document.querySelectorAll('.exam-question')];
@@ -53,5 +83,5 @@ const PublicExams = (() => {
     });
     articles.forEach(a => a.querySelector('details').addEventListener('toggle',syncToggle));
   }
-  return { renderIndex, renderYear };
+  return { renderIndex, renderYear, renderText };
 })();
