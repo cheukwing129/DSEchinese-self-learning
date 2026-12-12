@@ -59,16 +59,116 @@ const TextSearch = (() => {
     });
   }
 
+  function heading(table) {
+    return `<header class="text-search-head">
+      <p class="section-kicker">指定文言篇章</p>
+      <h1 class="page-title">字詞</h1>
+      <nav class="vocab-switch" aria-label="字詞功能">
+        <a href="#/search" ${table ? 'aria-current="page"' : ''}>篇章字詞表</a>
+        <a href="#/search?view=original" ${table ? '' : 'aria-current="page"'}>跨篇章搜尋</a>
+      </nav>
+    </header>`;
+  }
+
+  // Preserve the highlighted occurrences, including two targets in one extract.
+  function excerpt(row) {
+    let cursor = 0, html = "";
+    for (const start of row.starts) {
+      html += esc(row.sentence.slice(cursor, start)) + `<mark>${esc(row.term)}</mark>`;
+      cursor = start + row.term.length;
+    }
+    return html + esc(row.sentence.slice(cursor));
+  }
+
+  async function glossary(units, query) {
+    App.mount(`<div class="text-search-page" id="text-search-page">
+      ${heading(true)}
+      <section class="vocab-directory" aria-label="DSE 十二篇字詞表">
+        <p role="status">正在載入字詞表…</p>
+      </section>
+    </div>`);
+    const root = document.querySelector(".vocab-directory");
+    let groups;
+    try {
+      groups = await App.fetchJSON("data/dse-vocabulary.json");
+    } catch {
+      if (!root.isConnected) return;
+      root.innerHTML = '<p role="alert">字詞表暫時未能載入，仍可使用跨篇章搜尋。</p><button type="button" class="btn btn-secondary">重新載入</button>';
+      root.querySelector("button").onclick = () => glossary(units, query);
+      return;
+    }
+    if (!root.isConnected) return;
+    const total = groups.reduce((n, g) => n + g.rows.length, 0);
+    root.innerHTML = `
+      <div class="vocab-tools">
+        <label>篇章<select id="vocab-unit"><option value="">全部篇章</option>
+          ${units.map(u => `<option value="${esc(u.id)}">${esc(u.title)}</option>`).join("")}
+        </select></label>
+        <label>篩選字詞表<input type="search" id="vocab-filter" maxlength="80" placeholder="輸入字詞、例句或字義"></label>
+        <button type="button" class="btn btn-secondary" id="vocab-hide" aria-pressed="false">遮住字義</button>
+      </div>
+      <p class="vocab-guide">點按字詞可搜尋各篇原文。遮住字義後，逐項揭曉答案。</p>
+      <div class="vocab-info"><span role="status" id="vocab-count"></span>
+        <button type="button" id="vocab-reset">重設篩選</button>
+      </div>
+      <div id="vocab-list"></div>`;
+    const unit = root.querySelector("select"), filter = root.querySelector("input");
+    const hide = root.querySelector("#vocab-hide"), list = root.querySelector("#vocab-list");
+    const names = new Map(units.map(u => [u.id, u.title]));
+    unit.value = names.has(query.book) ? query.book : "";
+    filter.value = (query.filter || "").slice(0,80);
+    let masked = query.mask === "1";
+
+    function refresh() {
+      const keyword = filter.value.trim().normalize();
+      const params = new URLSearchParams();
+      if (unit.value) params.set("book", unit.value);
+      if (keyword) params.set("filter", keyword);
+      if (masked) params.set("mask", "1");
+      window.history.replaceState(null, "", "#/search" + (params.toString() ? "?" + params : ""));
+      hide.setAttribute("aria-pressed", String(masked));
+      hide.textContent = masked ? "顯示全部字義" : "遮住字義";
+      let count = 0;
+      list.innerHTML = groups.map(group => {
+        if (unit.value && group.unit !== unit.value) return "";
+        const rows = group.rows.filter(r => [r.sentence, r.meaning].some(s => s.normalize().includes(keyword)));
+        if (!rows.length) return "";
+        count += rows.length;
+        const title = group.unit === "lunyu-renxiaojunzi" ? "論語 · " + group.title : names.get(group.unit);
+        return `<section class="vocab-section">
+          <div class="vocab-heading"><h2>${esc(title)} <small>${rows.length} 條</small></h2>
+            <a href="#/unit/${esc(group.unit)}/text">讀原文 →</a></div>
+          <table aria-label="${esc(title)}字詞表">
+            <thead><tr><th scope="col">字詞</th><th scope="col">例句</th><th scope="col">字義</th></tr></thead>
+            <tbody>${rows.map(r => `<tr>
+              <th scope="row">${r.titleOnly
+                ? `<a href="#/unit/${esc(group.unit)}/text" aria-label="篇題用字，閱讀${esc(title)}">${esc(r.term)}</a>`
+                : `<a href="#/search?q=${encodeURIComponent(r.term.normalize())}" aria-label="搜尋「${esc(r.term)}」的原文用例">${esc(r.term)}</a>`}</th>
+              <td>${excerpt(r)}</td>
+              <td>${masked ? `<details><summary>查看字義</summary>${esc(r.meaning)}</details>` : esc(r.meaning)}</td>
+            </tr>`).join("")}</tbody>
+          </table>
+        </section>`;
+      }).join("") || '<p class="text-search-empty">沒有符合的字詞。可重設篩選，或改用跨篇章搜尋查找全文。</p>';
+      root.querySelector("#vocab-count").textContent = `DSE 十二篇字詞表 · ${count} / ${total} 條`;
+    }
+    unit.addEventListener("change", refresh);
+    filter.addEventListener("input", e => { if (!e.isComposing) refresh(); });
+    filter.addEventListener("compositionend", refresh);
+    hide.onclick = () => { masked = !masked; refresh(); };
+    root.querySelector("#vocab-reset").onclick = () => { unit.value = filter.value = ""; refresh(); };
+    refresh();
+  }
+
   function render(curriculum, query = {}, loadText) {
     const units = (curriculum.units || []).filter((unit) => unit.status === "available");
+    if (query.view !== "original" && query.q === undefined && query.units === undefined) {
+      return glossary(units, query);
+    }
     const selected = new Set(query.units === undefined ? units.map((unit) => unit.id) : query.units.split(","));
     App.mount(`
       <div class="text-search-page" id="text-search-page">
-        <header class="text-search-head">
-          <p class="section-kicker">原文檢索 · 跨篇比較</p>
-          <h1 class="page-title">跨篇章字詞搜尋</h1>
-          <p>一次查看同一字詞在不同篇章的用法，對照原句與相關注釋。</p>
-        </header>
+        ${heading(false)}
         <form id="text-search-form" class="text-search-controls" role="search" aria-label="跨篇章原文搜尋">
           <label for="text-search-query">搜尋字詞</label>
           <div class="text-search-input-row">
@@ -117,6 +217,7 @@ const TextSearch = (() => {
       const params = new URLSearchParams();
       if (term) params.set("q", term);
       if (chosen.length !== units.length) params.set("units", chosen.map((unit) => unit.id).join(","));
+      if (!term && chosen.length === units.length) params.set("view", "original");
       const suffix = params.toString();
       window.history.replaceState(null, "", `#/search${suffix ? "?" + suffix : ""}`);
       result.innerHTML = "";

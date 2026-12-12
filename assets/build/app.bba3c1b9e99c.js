@@ -10,12 +10,12 @@ const App = (() => {
   const cache = { curriculum: null, json: {}, scripts: {}, styles: {} };
   const UI_MODULES = Object.freeze({
     publicExams: { script: "/assets/build/public-exams.1367e4037598.js", style: "/assets/build/public-exams-style.9af623a6494d.css" },
-    content: "/assets/build/content-renderer.05ae52d52973.js",
-    contentReader: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/reader-style.b03d0aede321.css" },
-    contentStudy: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/study-style.5921f103ff1e.css" },
-    contentProgress: { script: "/assets/build/content-renderer.05ae52d52973.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
+    content: "/assets/build/content-renderer.1ccc8ac1511d.js",
+    contentReader: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/reader-style.b03d0aede321.css" },
+    contentStudy: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/study-style.5921f103ff1e.css" },
+    contentProgress: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
     progressAnalytics: "/assets/build/progress-analytics.2de6dccfcf75.js",
-    textSearch: { script: "/assets/build/text-search.ca52c572a42b.js", style: "/assets/build/text-search-style.0e093f6960d5.css" },
+    textSearch: { script: "/assets/build/text-search.48677dd658e2.js", style: "/assets/build/text-search-style.2c83a9013996.css" },
     questions: { script: "/assets/build/question-engine.686482b85cc0.js", style: "/assets/build/questions-style.69b94a742f77.css" },
     memorisation: "/assets/build/memorisation-engine.049cad9a7a0f.js"
   });
@@ -401,8 +401,8 @@ const App = (() => {
         ${overviewCard}
         <article class="home-action-card home-action-secondary">
           <div class="home-action-symbol" aria-hidden="true">字</div>
-          <div><p class="home-action-eyebrow">原句與字義比較</p><h2 class="home-action-title">跨篇章字詞搜尋</h2>
-          <a class="home-text-link" href="#/search">選篇搜尋原文 <span aria-hidden="true">→</span></a></div>
+          <div><p class="home-action-eyebrow">篇章詞解與比較</p><h2 class="home-action-title">字詞</h2>
+          <a class="home-text-link" href="#/search">字詞表及搜尋 <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="home-action-card home-action-secondary">
           <div class="home-action-symbol" aria-hidden="true">試</div>
@@ -422,8 +422,8 @@ const App = (() => {
 
   async function pageTextSearch(params) {
     const navigationId = Router.currentNavigationId();
-    setCrumb("跨篇章字詞搜尋");
-    const cancelLoading = scheduleLoading("字詞搜尋", navigationId);
+    setCrumb("字詞");
+    const cancelLoading = scheduleLoading("字詞", navigationId);
     try {
       const [curriculum] = await Promise.all([loadCurriculum(), loadUIModules(["textSearch"])]);
       if (!Router.isCurrentNavigation(navigationId)) return;

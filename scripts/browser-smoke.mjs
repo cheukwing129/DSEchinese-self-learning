@@ -294,7 +294,17 @@ try {
   const searchPage = await context.newPage();
   searchPage.on("pageerror", (error) => fail(`search runtime error: ${error.message}`));
   await searchPage.goto(`${baseURL}/#/search`, { waitUntil: "networkidle" });
-  await waitForTitle(searchPage, "跨篇章字詞搜尋");
+  await waitForTitle(searchPage, "字詞");
+  await searchPage.locator("#vocab-unit").waitFor();
+  check(await searchPage.locator(".vocab-section tbody tr").count() === 329, "complete DSE vocabulary table");
+  await searchPage.selectOption("#vocab-unit", "chushibiao");
+  check(await searchPage.locator(".vocab-section tbody tr").count() === 51, "individual chapter filtering");
+  await searchPage.fill("#vocab-filter", "志氣");
+  await searchPage.click("#vocab-hide");
+  await searchPage.locator("#vocab-list summary").first().click();
+  check(await searchPage.locator("#vocab-list details[open]").count() === 1, "reveal a single gloss");
+  await searchPage.getByRole("link", { name: "跨篇章搜尋", exact: true }).click();
+  await searchPage.locator("#text-search-query").waitFor();
   const recordsBeforeSearch = await searchPage.evaluate(() => JSON.stringify(localStorage));
   check(await searchPage.locator('input[name="unit"]:checked').count() === 16, "search defaults to all sixteen works");
   check(await searchPage.evaluate(() => !performance.getEntriesByType("resource").some((r) => /\/units\/.*\/text\.json/.test(r.name))), "empty search must not preload source texts");

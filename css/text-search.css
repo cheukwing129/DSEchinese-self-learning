@@ -54,3 +54,46 @@
   .text-search-group > header, .text-search-row { padding: 14px; }
   .text-search-sentence { font-size: 19px; }
 }
+
+/* Shared vocabulary and full-text navigation */
+.vocab-switch,.vocab-info,.vocab-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vocab-switch {justify-content:start;border-bottom:1px solid var(--color-border);gap:20px}
+.vocab-switch a {padding:10px 4px;color:#4d6274;font-size:17px;font-weight:650;border-bottom:3px solid transparent}
+.vocab-switch [aria-current] {color:#193a56;border-color:#193a56}
+.vocab-tools {display:grid;grid-template-columns:1fr 1.4fr auto;align-items:end;gap:16px}
+.vocab-tools label {display:grid;gap:6px;min-width:0;font-size:15px;font-weight:650}
+.vocab-tools :is(select,input,button) {height:46px;font:inherit;font-size:16px}
+.vocab-tools :is(select,input) {width:100%;min-width:0;border:1px solid #bacbd7;border-radius:12px;padding:0 12px;background:#fff;color:#193a56}
+#vocab-hide[aria-pressed=true] {background:#193a56;color:white}
+.vocab-guide,.vocab-info {font-size:15px;color:#465d6b;line-height:1.7;margin:10px 0}
+.vocab-info {font-weight:600}
+#vocab-reset {font:inherit;color:#285c76;background:none;border:none;cursor:pointer;padding:8px 0}
+.vocab-section {margin:14px 0 32px;border:1px solid #d1dce3;border-radius:18px;background:#fff;overflow:hidden}
+.vocab-heading {padding:16px 20px;background:#edf3f6}
+.vocab-heading h2 {font:700 22px/1.5 var(--font-display);margin:0;color:#193a56}
+.vocab-heading small {display:inline-block;font:500 14px/1.6 var(--font-body,sans-serif);color:#465d6b}
+.vocab-heading a {flex:none;font-size:15px;color:#193a56}
+.vocab-section table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:17px;line-height:1.75}
+.vocab-section :is(th,td) {padding:12px 20px;text-align:left;overflow-wrap:anywhere;border-top:1px solid #e1e7eb}
+.vocab-section th:first-child {width:18%}
+.vocab-section th:last-child {width:30%}
+.vocab-section thead {font-size:14px;color:#516677}
+.vocab-section tbody th a {color:#193a56;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9ab4c2}
+.vocab-section tbody td:first-of-type {font:18px/1.8 var(--font-display)}
+.vocab-section tr:hover {background:#fbfaf6}
+.vocab-section mark {color:#743d0b;background:#ffedcd;font-weight:700}
+.vocab-section summary {color:#285c76;cursor:pointer;font-size:15px}
+.vocab-section details[open] summary {font-size:0}
+.vocab-section details[open] summary::after {content:"收起";font-size:14px}
+@media(max-width:680px) {
+  .vocab-tools {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .vocab-tools label:nth-child(2) {grid-column:1/-1;grid-row:2}
+  .vocab-tools button {padding:0 10px;font-size:14px}
+  .vocab-heading {padding:12px}
+  .vocab-heading h2 {font-size:19px}
+  .vocab-section :is(th,td) {padding:10px 7px}
+  .vocab-section th:first-child {width:20%}
+  .vocab-section th:last-child {width:32%}
+  .vocab-section table,.vocab-section tbody td:first-of-type {font-size:16px}
+  .vocab-info,.vocab-section summary {font-size:14px}
+}

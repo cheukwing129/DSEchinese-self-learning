@@ -378,8 +378,8 @@ const App = (() => {
         ${overviewCard}
         <article class="home-action-card home-action-secondary">
           <div class="home-action-symbol" aria-hidden="true">字</div>
-          <div><p class="home-action-eyebrow">原句與字義比較</p><h2 class="home-action-title">跨篇章字詞搜尋</h2>
-          <a class="home-text-link" href="#/search">選篇搜尋原文 <span aria-hidden="true">→</span></a></div>
+          <div><p class="home-action-eyebrow">篇章詞解與比較</p><h2 class="home-action-title">字詞</h2>
+          <a class="home-text-link" href="#/search">字詞表及搜尋 <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="home-action-card home-action-secondary">
           <div class="home-action-symbol" aria-hidden="true">試</div>
@@ -399,8 +399,8 @@ const App = (() => {
 
   async function pageTextSearch(params) {
     const navigationId = Router.currentNavigationId();
-    setCrumb("跨篇章字詞搜尋");
-    const cancelLoading = scheduleLoading("字詞搜尋", navigationId);
+    setCrumb("字詞");
+    const cancelLoading = scheduleLoading("字詞", navigationId);
     try {
       const [curriculum] = await Promise.all([loadCurriculum(), loadUIModules(["textSearch"])]);
       if (!Router.isCurrentNavigation(navigationId)) return;

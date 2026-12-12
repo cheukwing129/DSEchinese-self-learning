@@ -613,7 +613,7 @@ const ContentRenderer = (() => {
               ${unit.dynasty ? `<span>${esc(unit.dynasty)}</span>` : ""}
             </div>
             <a class="btn btn-primary study-hero-action" href="#/unit/${unitId}/words/quiz">開始字詞與虛詞題庫 <span aria-hidden="true">→</span></a>
-            <a class="home-text-link" href="#/search?units=${encodeURIComponent(unitId)}">跨篇章字詞搜尋 <span aria-hidden="true">→</span></a>
+            <a class="home-text-link" href="#/search?units=${encodeURIComponent(unitId)}">跨篇章搜尋 <span aria-hidden="true">→</span></a>
           </div>
           <div class="study-hero-side" aria-hidden="true">
             <span class="study-hero-mark">字</span>
