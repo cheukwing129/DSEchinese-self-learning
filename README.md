@@ -213,6 +213,10 @@ git branch -M main
 git push -u origin main
 ```
 
+## 公開試試題
+
+首頁及頁首「公開試試題」入口可查看2024、2025、2026甲部指定閱讀篇章，共24題，支援按年份、篇章篩選及答案展開。題目、分值、參考答案及評分重點存於 `data/public-exams/`；收錄來源、校訂及下一批工作見 `docs/public-exams-progress.md`。文字題答案為平台整理，自擬答案另有標示，並非完整評卷參考。
+
 ## 五、Cloudflare Pages 部署步驟
 
 1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **建立應用程式** → **Pages** → **連接到 Git**

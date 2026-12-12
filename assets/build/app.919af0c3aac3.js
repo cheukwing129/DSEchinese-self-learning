@@ -9,6 +9,7 @@ const App = (() => {
 
   const cache = { curriculum: null, json: {}, scripts: {}, styles: {} };
   const UI_MODULES = Object.freeze({
+    publicExams: { script: "/assets/build/public-exams.e21c6b64e14a.js", style: "/assets/build/public-exams-style.c9b2901a5f07.css" },
     content: "/assets/build/content-renderer.da13d77006a1.js",
     contentReader: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/reader-style.1911c761e7a5.css" },
     contentStudy: { script: "/assets/build/content-renderer.da13d77006a1.js", style: "/assets/build/study-style.5921f103ff1e.css" },
@@ -180,7 +181,7 @@ const App = (() => {
 
   function syncHeaderState() {
     const path = Router.currentPath();
-    const routeKind = path === "/search" ? "search" : path.startsWith("/overview") ? "overview" : (path === "/" || path.startsWith("/unit/")) ? "chapters" : "other";
+    const routeKind = path.startsWith("/public-exams") ? "exams" : path === "/search" ? "search" : path.startsWith("/overview") ? "overview" : (path === "/" || path.startsWith("/unit/")) ? "chapters" : "other";
     document.body.dataset.route = routeKind;
     document.querySelectorAll(".header-nav-link").forEach((link) => {
       const active = link.dataset.nav === routeKind;
@@ -402,6 +403,13 @@ const App = (() => {
           <div class="home-action-symbol" aria-hidden="true">字</div>
           <div><p class="home-action-eyebrow">原句與字義比較</p><h2 class="home-action-title">跨篇章字詞搜尋</h2>
           <a class="home-text-link" href="#/search">選篇搜尋原文 <span aria-hidden="true">→</span></a></div>
+        </article>
+      </section>
+      <section class="home-action-grid" aria-label="公開試練習">
+        <article class="home-action-card home-action-secondary">
+          <div class="home-action-symbol" aria-hidden="true">試</div>
+          <div><p class="home-action-eyebrow">歷年 DSE · 甲部課文問答</p><h2 class="home-action-title">公開試試題</h2>
+          <a class="home-text-link" href="#/public-exams">按年份查看題目與答案 <span aria-hidden="true">→</span></a></div>
         </article>
       </section>
       <section class="home-curriculum" aria-labelledby="curriculum-title">
@@ -634,8 +642,31 @@ const App = (() => {
   }
 
   // ---------- 初始化 ----------
+  async function pagePublicExams(params) {
+    const navigationId = Router.currentNavigationId();
+    setCrumb("公開試試題");
+    const cancelLoading = scheduleLoading("公開試試題", navigationId);
+    try {
+      const [index] = await Promise.all([
+        loadJSONCached("data/public-exams/index.json"), loadUIModules(["publicExams"])
+      ]);
+      if (!Router.isCurrentNavigation(navigationId)) return;
+      if (!params.year) { PublicExams.renderIndex(index); return; }
+      if (!index.years.some(y => String(y.year) === params.year)) {
+        renderNotFound(Router.currentPath()); return;
+      }
+      const data = await loadJSONCached(`data/public-exams/${params.year}.json`);
+      if (!Router.isCurrentNavigation(navigationId)) return;
+      PublicExams.renderYear(index, data);
+    } catch (error) {
+      if (Router.isCurrentNavigation(navigationId)) renderFatalError(error.message);
+    } finally { cancelLoading(); }
+  }
+
   function registerRoutes() {
     Router.register("/", pageHome);
+    Router.register("/public-exams", pagePublicExams);
+    Router.register("/public-exams/:year", pagePublicExams);
     Router.register("/overview", pageOverview);
     Router.register("/search", pageTextSearch);
     Router.register("/overview/retry/:ability", pageCrossUnitRetry);

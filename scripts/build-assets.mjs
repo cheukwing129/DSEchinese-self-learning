@@ -89,6 +89,8 @@ const memorisation = fingerprint("memorisation-engine", "js", "js/memorisation-e
 const textSearch = fingerprint("text-search", "js", "js/text-search.js", read("js/text-search.js"));
 const textSearchStyle = fingerprint("text-search-style", "css", "css/text-search.css", read("css/text-search.css"));
 
+const publicExams = fingerprint("public-exams", "js", "js/public-exams.js", read("js/public-exams.js"));
+const publicExamsStyle = fingerprint("public-exams-style", "css", "css/public-exams.css", read("css/public-exams.css"));
 let builtApp = read("js/app.js");
 builtApp = replaceOnce(
   builtApp,
@@ -147,9 +149,11 @@ builtApp = replaceOnce(
 // Search code and styles are downloaded only when the search route opens.
 builtApp = replaceOnce(builtApp, 'textSearch: "js/text-search.js"',
   `textSearch: { script: "${textSearch.path}", style: "${textSearchStyle.path}" }`, "text search fingerprint injection");
+builtApp = replaceOnce(builtApp, 'publicExams: "js/public-exams.js"',
+  `publicExams: { script: "${publicExams.path}", style: "${publicExamsStyle.path}" }`, "public exams fingerprint injection");
 const app = fingerprint("app", "js", "js/app.js", builtApp);
 
-const assets = { style, readerStyle, studyStyle, progressStyle, questionsStyle, progress, progressAnalytics, router, app, content, questions, memorisation, textSearch, textSearchStyle };
+const assets = { publicExams, publicExamsStyle, style, readerStyle, studyStyle, progressStyle, questionsStyle, progress, progressAnalytics, router, app, content, questions, memorisation, textSearch, textSearchStyle };
 const manifest = {
   version: 1,
   hashAlgorithm: `sha256-${HASH_LENGTH}`,
