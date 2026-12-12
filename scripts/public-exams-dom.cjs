@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const index=JSON.parse(fs.readFileSync('data/public-exams/index.json','utf8'));
 const entries=index.years;
 const total=entries.reduce((n,y)=>n+y.questionCount,0);
+const normalizeText=text=>text.replace(/\s/g,'');
 for(const entry of entries){
  const data=JSON.parse(fs.readFileSync(`data/public-exams/${entry.year}.json`,'utf8'));
  assert.equal(data.questions.length,entry.questionCount);
@@ -13,6 +14,7 @@ for(const entry of entries){
  assert(data.questions.every(q=>!q.types.includes('選擇')&&!q.answerLabel.includes('教師會議')));
  assert(data.questions.every(q=>q.question&&q.answer&&q.scoring&&q.texts.length&&!q.question.includes('乙部')));
  for(const q of data.questions.filter(q=>q.questionTable)){assert(q.questionTable.headers.length>1);assert(q.questionTable.rows.every(row=>row.length===q.questionTable.headers.length));}
+ for(const q of data.questions)if(q.passageLines){assert(q.passageLines.every(i=>Number.isInteger(i)&&q.question.split('\n')[i]?.trim()),'Passage indices must refer to existing nonempty question lines');}
 }
 const base=process.env.EXAM_TEST_URL || 'http://127.0.0.1:4178/';
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,30));}throw Error('DOM wait timed out');}
@@ -83,6 +85,13 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
   assert(!d.querySelector('main').textContent.includes('已核對教師會議提示'));
   assert.equal(d.querySelectorAll('.exam-question').length,questionCount);
   const data=JSON.parse(fs.readFileSync(`data/public-exams/${year}.json`,'utf8'));
+  for(const q of data.questions){
+   const article=d.querySelector(`#exam-q${q.number}`);
+   assert.equal(normalizeText(article.querySelector('.exam-prompt-content').textContent),normalizeText(q.question),`${year} Q${q.number}: prompt text changed by formatting`);
+   assert.equal(normalizeText(article.querySelector('.exam-solution-text').textContent),normalizeText(q.answer),`${year} Q${q.number}: answer text changed`);
+   assert.equal(normalizeText([...article.querySelectorAll('.exam-marking-note p')].map(p=>p.textContent).join('')),normalizeText(q.scoring));
+   assert.equal(article.querySelectorAll('.exam-passage p').length,q.passageLines?.length||0);
+  }
   assert.equal(d.querySelectorAll('.exam-table').length,data.questions.filter(q=>q.questionTable).length);
   assert.equal(d.querySelectorAll('.exam-answer[open]').length,0);
   d.querySelector('#exam-toggle-answers').click();
