@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const root='data/public-exams/';
 const index=JSON.parse(fs.readFileSync(root+'index.json','utf8'));
 const curriculum=JSON.parse(fs.readFileSync('data/curriculum.json','utf8')).units;
-const types=['詞解','背默','問答','選擇','體裁','語譯','虛詞','句式','格律'];
+const types=['詞解','背默','問答','語譯','選擇（內容）','選擇（手法）','選擇（詞解）','選擇（虛詞）','選擇（句式）','選擇（體裁）','選擇（格律）'];
 const normalize=s=>s.replace(/（[^）]*）/g,'').replace(/[・·‧]/g,'').replace(/秋情$|元夕$/g,'');
 const coverage=curriculum.map(u=>({id:u.id,title:u.title,examTitles:[],years:{}}));
 for(const entry of index.years){

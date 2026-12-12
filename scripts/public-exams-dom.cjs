@@ -10,6 +10,7 @@ for(const entry of entries){
  assert.equal(data.totalMarks,entry.totalMarks);
  assert.equal(data.totalMarks,data.questions.reduce((n,q)=>n+q.marks,0));
  assert.deepEqual(data.questions.map(q=>q.number),Array.from({length:entry.questionCount},(_,i)=>i+1));
+ assert(data.questions.every(q=>!q.types.includes('選擇')&&!q.answerLabel.includes('教師會議')));
  assert(data.questions.every(q=>q.question&&q.answer&&q.scoring&&q.texts.length&&!q.question.includes('乙部')));
  for(const q of data.questions.filter(q=>q.questionTable)){assert(q.questionTable.headers.length>1);assert(q.questionTable.rows.every(row=>row.length===q.questionTable.headers.length));}
 }
@@ -25,6 +26,9 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  assert.equal(d.querySelectorAll('.exam-coverage-table thead th').length,entries.length+2);
  const rows=[...d.querySelectorAll('.exam-coverage-table tbody tr')];
  assert.equal(d.querySelectorAll('.exam-text-card').length,16);
+ assert(![...d.querySelectorAll('.exam-type-legend .exam-type')].some(t=>t.textContent==='選擇'));
+ assert(d.querySelector('.exam-type-legend').textContent.includes('選擇（句式）'));
+ assert(d.querySelector('.exam-type-legend').textContent.includes('選擇（內容）'));
  const practiceTitles=[...d.querySelectorAll('.exam-practice-title')].map(h=>h.textContent);
  assert.deepEqual(practiceTitles,['按篇章練習','按年份練習']);
  for(const [i,row] of index.coverage.entries()){
@@ -40,7 +44,7 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  }
  // Mixed-format Q6 in 2020: only Yueyanglouji has a multiple-choice part.
  assert.deepEqual(index.coverage.find(r=>r.id==='lunyu-renxiaojunzi').years[2020].find(q=>q.number===6).types,['問答']);
- assert.deepEqual(index.coverage.find(r=>r.id==='yueyanglouji').years[2020].find(q=>q.number===6).types,['選擇']);
+ assert.deepEqual(index.coverage.find(r=>r.id==='yueyanglouji').years[2020].find(q=>q.number===6).types,['選擇（內容）']);
  const matrixLinks=[...d.querySelectorAll('.exam-coverage-cell')].map(a=>({hash:a.getAttribute('href'),label:a.getAttribute('aria-label')}));
  for(const link of matrixLinks){
   w.location.hash=link.hash;
@@ -53,6 +57,8 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  for(const row of index.coverage){
   w.location.hash=`#/public-exams/text/${encodeURIComponent(row.id)}`;
   await until(()=>d.querySelector('h1')?.textContent===row.title);
+  assert.equal(d.querySelectorAll('.exam-sources').length,0);
+  assert(!d.querySelector('main').textContent.includes('已核對教師會議提示'));
   const expected=Object.entries(row.years).sort((a,b)=>Number(b[0])-Number(a[0]));
   assert.deepEqual([...d.querySelectorAll('.exam-text-year')].map(s=>s.dataset.year),expected.map(([year])=>year));
   assert.equal(d.querySelectorAll('.exam-question').length,expected.reduce((n,[,qs])=>n+qs.length,0));
@@ -73,6 +79,8 @@ async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise
  for(const {year,questionCount} of entries){
   w.location.hash=`#/public-exams/${year}`;
   await until(()=>d.querySelector('h1')?.textContent===`公開試試題 · ${year}`);
+  assert.equal(d.querySelectorAll('.exam-sources').length,0);
+  assert(!d.querySelector('main').textContent.includes('已核對教師會議提示'));
   assert.equal(d.querySelectorAll('.exam-question').length,questionCount);
   const data=JSON.parse(fs.readFileSync(`data/public-exams/${year}.json`,'utf8'));
   assert.equal(d.querySelectorAll('.exam-table').length,data.questions.filter(q=>q.questionTable).length);
