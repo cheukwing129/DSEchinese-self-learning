@@ -15,7 +15,7 @@ const App = (() => {
     contentStudy: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/study-style.5921f103ff1e.css" },
     contentProgress: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
     progressAnalytics: "/assets/build/progress-analytics.2de6dccfcf75.js",
-    textSearch: { script: "/assets/build/text-search.48677dd658e2.js", style: "/assets/build/text-search-style.2c83a9013996.css" },
+    textSearch: { script: "/assets/build/text-search.9646c61e13af.js", style: "/assets/build/text-search-style.9729147e0a17.css" },
     questions: { script: "/assets/build/question-engine.686482b85cc0.js", style: "/assets/build/questions-style.69b94a742f77.css" },
     memorisation: "/assets/build/memorisation-engine.049cad9a7a0f.js"
   });

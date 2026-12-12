@@ -9,7 +9,24 @@
           9
         ],
         "term": "約",
-        "meaning": "窮困"
+        "meaning": "窮困",
+        "exam": [
+          2022,
+          1,
+          "i"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "不可以久處約",
+        "starts": [
+          4
+        ],
+        "term": "處",
+        "meaning": "處於",
+        "added": true,
+        "focus": true,
+        "sense": "處於"
       },
       {
         "sentence": "不可以長處樂",
@@ -25,7 +42,19 @@
           2
         ],
         "term": "安",
-        "meaning": "安於"
+        "meaning": "安於",
+        "sense": "安於"
+      },
+      {
+        "sentence": "知者利仁",
+        "starts": [
+          0
+        ],
+        "term": "知",
+        "meaning": "通「智」，有智慧",
+        "added": true,
+        "focus": true,
+        "sense": "通「智」，有智慧"
       },
       {
         "sentence": "知者利仁",
@@ -33,7 +62,30 @@
           2
         ],
         "term": "利",
-        "meaning": "利用"
+        "meaning": "利用",
+        "sense": "利用"
+      },
+      {
+        "sentence": "不以其道得之",
+        "starts": [
+          3
+        ],
+        "term": "道",
+        "meaning": "正當的途徑",
+        "added": true,
+        "focus": true,
+        "sense": "正當的途徑"
+      },
+      {
+        "sentence": "不以其道得之，不處也",
+        "starts": [
+          8
+        ],
+        "term": "處",
+        "meaning": "接受",
+        "added": true,
+        "focus": true,
+        "sense": "接受"
       },
       {
         "sentence": "貧與賤，是人之所惡也；不以其道得之，不去也",
@@ -41,7 +93,20 @@
           19
         ],
         "term": "去",
-        "meaning": "擺脫"
+        "meaning": "擺脫",
+        "focus": true,
+        "sense": "擺脫"
+      },
+      {
+        "sentence": "君子去仁",
+        "starts": [
+          2
+        ],
+        "term": "去",
+        "meaning": "離棄",
+        "added": true,
+        "focus": true,
+        "sense": "拋棄"
       },
       {
         "sentence": "君子去仁，惡乎成名",
@@ -49,7 +114,14 @@
           5
         ],
         "term": "惡",
-        "meaning": "怎麼"
+        "meaning": "怎麼",
+        "exam": [
+          2023,
+          1,
+          "i"
+        ],
+        "focus": true,
+        "sense": "怎麼"
       },
       {
         "sentence": "君子去仁，惡乎成名",
@@ -57,7 +129,8 @@
           7
         ],
         "term": "成",
-        "meaning": "成就"
+        "meaning": "成就",
+        "sense": "成就"
       },
       {
         "sentence": "君子無終食之間違仁",
@@ -92,12 +165,23 @@
         "meaning": "克制"
       },
       {
+        "sentence": "克己復禮為仁",
+        "starts": [
+          2
+        ],
+        "term": "復",
+        "meaning": "回復",
+        "added": true
+      },
+      {
         "sentence": "天下歸仁焉",
         "starts": [
           2
         ],
         "term": "歸",
-        "meaning": "讚許"
+        "meaning": "讚許",
+        "focus": true,
+        "sense": "讚許"
       },
       {
         "sentence": "為仁由己，而由人乎哉？",
@@ -125,12 +209,22 @@
         "meaning": "遲鈍"
       },
       {
+        "sentence": "回雖不敏",
+        "starts": [
+          3
+        ],
+        "term": "敏",
+        "meaning": "聰敏",
+        "added": true
+      },
+      {
         "sentence": "回雖不敏，請事斯語矣",
         "starts": [
           6
         ],
         "term": "事",
-        "meaning": "奉行"
+        "meaning": "奉行",
+        "sense": "奉行"
       },
       {
         "sentence": "有殺身以成仁",
@@ -146,7 +240,8 @@
           4
         ],
         "term": "成",
-        "meaning": "成全"
+        "meaning": "成全",
+        "sense": "成全"
       }
     ]
   },
@@ -161,6 +256,25 @@
         ],
         "term": "違",
         "meaning": "違背"
+      },
+      {
+        "sentence": "樊遲御",
+        "starts": [
+          2
+        ],
+        "term": "御",
+        "meaning": "駕車",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "是謂能養",
+        "starts": [
+          3
+        ],
+        "term": "養",
+        "meaning": "供養",
+        "added": true
       },
       {
         "sentence": "不敬，何以別乎",
@@ -192,7 +306,8 @@
           1
         ],
         "term": "志",
-        "meaning": "心意"
+        "meaning": "心意",
+        "sense": "心意"
       },
       {
         "sentence": "見志不從",
@@ -200,7 +315,8 @@
           3
         ],
         "term": "從",
-        "meaning": "聽從"
+        "meaning": "聽從",
+        "sense": "聽從"
       },
       {
         "sentence": "又敬不違",
@@ -262,7 +378,9 @@
           3
         ],
         "term": "固",
-        "meaning": "牢固"
+        "meaning": "牢固",
+        "focus": true,
+        "sense": "牢固"
       },
       {
         "sentence": "主忠信",
@@ -278,7 +396,9 @@
           0
         ],
         "term": "無",
-        "meaning": "不（毋）"
+        "meaning": "通「毋」，不要",
+        "focus": true,
+        "sense": "通「毋」，不要"
       },
       {
         "sentence": "無友不如己者",
@@ -294,7 +414,8 @@
           0
         ],
         "term": "過",
-        "meaning": "過失"
+        "meaning": "過失",
+        "sense": "過失"
       },
       {
         "sentence": "過則勿憚改",
@@ -303,6 +424,30 @@
         ],
         "term": "憚",
         "meaning": "怕"
+      },
+      {
+        "sentence": "君子坦蕩蕩",
+        "starts": [
+          2
+        ],
+        "term": "坦",
+        "meaning": "坦然"
+      },
+      {
+        "sentence": "小人長戚戚",
+        "starts": [
+          2
+        ],
+        "term": "長",
+        "meaning": "經常"
+      },
+      {
+        "sentence": "小人長戚戚",
+        "starts": [
+          3
+        ],
+        "term": "戚戚",
+        "meaning": "憂慮"
       },
       {
         "sentence": "內省不疚",
@@ -321,20 +466,42 @@
         "meaning": "羞愧"
       },
       {
+        "sentence": "君子成人之美",
+        "starts": [
+          2
+        ],
+        "term": "成",
+        "meaning": "成全",
+        "sense": "成全"
+      },
+      {
+        "sentence": "君子成人之美",
+        "starts": [
+          5
+        ],
+        "term": "美",
+        "meaning": "美好的事",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "君子恥其言而過其行",
+        "starts": [
+          2
+        ],
+        "term": "恥",
+        "meaning": "以……為恥",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "君子恥其言而過其行",
         "starts": [
           6
         ],
         "term": "過",
-        "meaning": "超過"
-      },
-      {
-        "sentence": "君子病無能焉",
-        "starts": [
-          2
-        ],
-        "term": "病",
-        "meaning": "擔憂"
+        "meaning": "超過",
+        "sense": "超過"
       },
       {
         "sentence": "君子義以為質",
@@ -366,7 +533,8 @@
           2
         ],
         "term": "出",
-        "meaning": "出言"
+        "meaning": "出言",
+        "sense": "出言"
       },
       {
         "sentence": "信以成之",
@@ -374,39 +542,27 @@
           2
         ],
         "term": "成",
-        "meaning": "完成"
+        "meaning": "完成",
+        "sense": "完成"
       },
       {
-        "sentence": "君子坦蕩蕩",
+        "sentence": "君子病無能焉",
         "starts": [
           2
         ],
-        "term": "坦",
-        "meaning": "坦然"
+        "term": "病",
+        "meaning": "擔憂"
       },
       {
-        "sentence": "小人長戚戚",
+        "sentence": "不病人之不己知也",
         "starts": [
-          2
+          6
         ],
-        "term": "長",
-        "meaning": "經常"
-      },
-      {
-        "sentence": "小人長戚戚",
-        "starts": [
-          3
-        ],
-        "term": "戚戚",
-        "meaning": "憂慮"
-      },
-      {
-        "sentence": "君子成人之美",
-        "starts": [
-          2
-        ],
-        "term": "成",
-        "meaning": "成全"
+        "term": "知",
+        "meaning": "了解、賞識",
+        "added": true,
+        "focus": true,
+        "sense": "了解、賞識"
       },
       {
         "sentence": "君子求諸己",
@@ -414,7 +570,19 @@
           2
         ],
         "term": "求",
-        "meaning": "要求"
+        "meaning": "要求",
+        "focus": true,
+        "sense": "要求"
+      },
+      {
+        "sentence": "君子求諸己",
+        "starts": [
+          3
+        ],
+        "term": "諸",
+        "meaning": "「之於」的合音",
+        "added": true,
+        "focus": true
       }
     ]
   },
@@ -431,6 +599,25 @@
         "meaning": "兼有"
       },
       {
+        "sentence": "二者不可得兼",
+        "starts": [
+          5
+        ],
+        "term": "兼",
+        "meaning": "同時擁有",
+        "added": true
+      },
+      {
+        "sentence": "舍生而取義者也",
+        "starts": [
+          0
+        ],
+        "term": "舍",
+        "meaning": "放棄",
+        "added": true,
+        "sense": "放棄"
+      },
+      {
         "sentence": "故不為苟得也",
         "starts": [
           3
@@ -444,7 +631,19 @@
           4
         ],
         "term": "惡",
-        "meaning": "厭惡"
+        "meaning": "厭惡",
+        "sense": "厭惡"
+      },
+      {
+        "sentence": "故患有所不辟也",
+        "starts": [
+          1
+        ],
+        "term": "患",
+        "meaning": "禍患",
+        "added": true,
+        "focus": true,
+        "sense": "禍患"
       },
       {
         "sentence": "故患有所不辟也",
@@ -471,12 +670,24 @@
         "meaning": "超過"
       },
       {
+        "sentence": "莫甚於生",
+        "starts": [
+          0
+        ],
+        "term": "莫",
+        "meaning": "沒有甚麼",
+        "added": true,
+        "focus": true,
+        "sense": "沒有甚麼"
+      },
+      {
         "sentence": "非獨賢者有是心也",
         "starts": [
           1
         ],
         "term": "獨",
-        "meaning": "只有"
+        "meaning": "只有",
+        "sense": "只有"
       },
       {
         "sentence": "非獨賢者有是心也",
@@ -485,6 +696,17 @@
         ],
         "term": "是",
         "meaning": "這"
+      },
+      {
+        "sentence": "賢者能勿喪耳",
+        "starts": [
+          4
+        ],
+        "term": "喪",
+        "meaning": "喪失",
+        "added": true,
+        "focus": true,
+        "sense": "喪失"
       },
       {
         "sentence": "賢者能勿喪耳",
@@ -516,7 +738,8 @@
           3
         ],
         "term": "與",
-        "meaning": "給予"
+        "meaning": "給予",
+        "sense": "給予"
       },
       {
         "sentence": "行道之人弗受",
@@ -524,7 +747,7 @@
           0
         ],
         "term": "行道之人",
-        "meaning": "路過饑民"
+        "meaning": "路過的人"
       },
       {
         "sentence": "蹴爾而與之",
@@ -533,6 +756,15 @@
         ],
         "term": "蹴爾",
         "meaning": "踐踏"
+      },
+      {
+        "sentence": "乞人不屑也",
+        "starts": [
+          2
+        ],
+        "term": "不屑",
+        "meaning": "認為不值得接受",
+        "added": true
       },
       {
         "sentence": "萬鍾則不辯禮義而受之",
@@ -551,12 +783,33 @@
         "meaning": "分辨"
       },
       {
+        "sentence": "萬鍾則不辯禮義而受之",
+        "starts": [
+          8
+        ],
+        "term": "受",
+        "meaning": "接受",
+        "added": true,
+        "sense": "接受"
+      },
+      {
+        "sentence": "萬鍾於我何加焉",
+        "starts": [
+          5
+        ],
+        "term": "加",
+        "meaning": "好處、益處",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "為宮室之美、妻妾之奉",
         "starts": [
           9
         ],
         "term": "奉",
-        "meaning": "侍奉"
+        "meaning": "侍奉",
+        "sense": "侍奉"
       },
       {
         "sentence": "所識窮乏者得我與",
@@ -567,12 +820,29 @@
         "meaning": "感激"
       },
       {
+        "sentence": "所識窮乏者得我與",
+        "starts": [
+          7
+        ],
+        "term": "與",
+        "meaning": "通「歟」，表示疑問",
+        "added": true,
+        "sense": "通「歟」，表示疑問"
+      },
+      {
         "sentence": "鄉為身死而不受",
         "starts": [
           0
         ],
         "term": "鄉",
-        "meaning": "從前"
+        "meaning": "從前",
+        "exam": [
+          2021,
+          1,
+          "i"
+        ],
+        "focus": true,
+        "sense": "從前"
       },
       {
         "sentence": "是亦不可以已乎",
@@ -580,7 +850,22 @@
           5
         ],
         "term": "已",
-        "meaning": "停止"
+        "meaning": "停止",
+        "exam": [
+          2025,
+          1,
+          "i"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "此之謂失其本心",
+        "starts": [
+          5
+        ],
+        "term": "本心",
+        "meaning": "本有的羞惡之心",
+        "added": true
       }
     ]
   },
@@ -602,7 +887,13 @@
           1
         ],
         "term": "樹",
-        "meaning": "種植"
+        "meaning": "種植",
+        "exam": [
+          2021,
+          1,
+          "ii"
+        ],
+        "focus": true
       },
       {
         "sentence": "我樹之成而實五石",
@@ -613,15 +904,26 @@
         "meaning": "果實"
       },
       {
-        "sentence": "其堅不能自舉也",
+        "sentence": "其堅不能自舉也",
         "starts": [
           5
         ],
         "term": "舉",
-        "meaning": "支撐"
+        "meaning": "支撐",
+        "sense": "支撐"
       },
       {
-        "sentence": "非不呺然大也",
+        "sentence": "剖之以為瓢",
+        "starts": [
+          2
+        ],
+        "term": "以為",
+        "meaning": "把它製成",
+        "added": true,
+        "sense": "把它製成"
+      },
+      {
+        "sentence": "非不呺然大也",
         "starts": [
           2
         ],
@@ -639,21 +941,43 @@
       {
         "sentence": "夫子固拙於用大矣",
         "starts": [
+          2
+        ],
+        "term": "固",
+        "meaning": "實在、確實",
+        "added": true,
+        "focus": true,
+        "sense": "實在、確實"
+      },
+      {
+        "sentence": "夫子固拙於用大矣",
+        "starts": [
           3
         ],
         "term": "拙",
         "meaning": "不擅長"
       },
       {
-        "sentence": "宋人有善為不龜手之藥者",
+        "sentence": "夫子固拙於用大矣",
         "starts": [
           6
         ],
-        "term": "龜",
+        "term": "大",
+        "meaning": "大的東西",
+        "added": true,
+        "focus": true,
+        "sense": "大的東西"
+      },
+      {
+        "sentence": "宋人有善為不龜手之藥者",
+        "starts": [
+          6
+        ],
+        "term": "龜",
         "meaning": "坼裂"
       },
       {
-        "sentence": "請買其方百金",
+        "sentence": "請買其方百金",
         "starts": [
           3
         ],
@@ -685,12 +1009,22 @@
         "meaning": "漂洗絲絮"
       },
       {
-        "sentence": "今一朝而鬻技百金",
+        "sentence": "今一朝而鬻技百金",
         "starts": [
           4
         ],
         "term": "鬻",
         "meaning": "賣"
+      },
+      {
+        "sentence": "以說吳王",
+        "starts": [
+          1
+        ],
+        "term": "說",
+        "meaning": "遊說",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "越有難，吳王使之將",
@@ -706,7 +1040,8 @@
           6
         ],
         "term": "使",
-        "meaning": "命令"
+        "meaning": "命令",
+        "sense": "命令"
       },
       {
         "sentence": "越有難，吳王使之將",
@@ -714,10 +1049,20 @@
           8
         ],
         "term": "將",
-        "meaning": "帶兵"
+        "meaning": "帶兵",
+        "sense": "帶兵"
       },
       {
-        "sentence": "裂地而封之",
+        "sentence": "裂地而封之",
+        "starts": [
+          0
+        ],
+        "term": "裂",
+        "meaning": "分割",
+        "added": true
+      },
+      {
+        "sentence": "裂地而封之",
         "starts": [
           3
         ],
@@ -725,24 +1070,37 @@
         "meaning": "封賞"
       },
       {
-        "sentence": "能不龜手，一也",
+        "sentence": "能不龜手，一也",
         "starts": [
           5
         ],
         "term": "一",
-        "meaning": "相同"
+        "meaning": "相同",
+        "sense": "相同"
       },
       {
-        "sentence": "或以封，或不免於洴澼絖",
+        "sentence": "或以封，或不免於洴澼絖",
         "starts": [
           0,
           4
         ],
         "term": "或",
-        "meaning": "有人"
+        "meaning": "有人",
+        "focus": true,
+        "sense": "有人"
       },
       {
-        "sentence": "何不慮以為大樽",
+        "sentence": "則所用之異也",
+        "starts": [
+          4
+        ],
+        "term": "異",
+        "meaning": "不同",
+        "added": true,
+        "sense": "不同"
+      },
+      {
+        "sentence": "何不慮以為大樽",
         "starts": [
           2
         ],
@@ -750,7 +1108,26 @@
         "meaning": "考慮"
       },
       {
-        "sentence": "立之塗，匠者不顧",
+        "sentence": "其大本擁腫",
+        "starts": [
+          2
+        ],
+        "term": "本",
+        "meaning": "樹幹",
+        "added": true
+      },
+      {
+        "sentence": "不中繩墨",
+        "starts": [
+          1
+        ],
+        "term": "中",
+        "meaning": "符合",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "立之塗，匠者不顧",
         "starts": [
           2
         ],
@@ -758,12 +1135,40 @@
         "meaning": "路途"
       },
       {
-        "sentence": "子獨不見狸狌乎",
+        "sentence": "匠者不顧",
+        "starts": [
+          3
+        ],
+        "term": "顧",
+        "meaning": "看、理會",
+        "added": true,
+        "focus": true,
+        "sense": "看、理會"
+      },
+      {
+        "sentence": "眾所同去也",
+        "starts": [
+          3
+        ],
+        "term": "去",
+        "meaning": "拋棄",
+        "added": true,
+        "exam": [
+          2022,
+          1,
+          "ii"
+        ],
+        "focus": true,
+        "sense": "拋棄"
+      },
+      {
+        "sentence": "子獨不見狸狌乎",
         "starts": [
           1
         ],
         "term": "獨",
-        "meaning": "難道"
+        "meaning": "難道",
+        "sense": "難道"
       },
       {
         "sentence": "卑身而伏",
@@ -771,10 +1176,12 @@
           0
         ],
         "term": "卑",
-        "meaning": "貶低"
+        "meaning": "低下、俯低",
+        "focus": true,
+        "sense": "低下、俯低"
       },
       {
-        "sentence": "不辟高下",
+        "sentence": "不辟高下",
         "starts": [
           1
         ],
@@ -790,7 +1197,7 @@
         "meaning": "捕獸網具"
       },
       {
-        "sentence": "而不能執鼠",
+        "sentence": "而不能執鼠",
         "starts": [
           3
         ],
@@ -798,12 +1205,38 @@
         "meaning": "捕"
       },
       {
-        "sentence": "何不樹之於無何有之鄉",
+        "sentence": "患其無用",
+        "starts": [
+          0
+        ],
+        "term": "患",
+        "meaning": "憂慮",
+        "added": true,
+        "exam": [
+          2018,
+          1,
+          "i"
+        ],
+        "focus": true,
+        "sense": "憂慮"
+      },
+      {
+        "sentence": "何不樹之於無何有之鄉",
+        "starts": [
+          2
+        ],
+        "term": "樹",
+        "meaning": "種植",
+        "added": true
+      },
+      {
+        "sentence": "何不樹之於無何有之鄉",
         "starts": [
           9
         ],
         "term": "鄉",
-        "meaning": "地方"
+        "meaning": "地方",
+        "sense": "地方"
       },
       {
         "sentence": "廣莫之野",
@@ -822,7 +1255,7 @@
         "meaning": "隨意徘徊"
       },
       {
-        "sentence": "不夭斤斧",
+        "sentence": "不夭斤斧",
         "starts": [
           1
         ],
@@ -835,7 +1268,8 @@
           0
         ],
         "term": "安",
-        "meaning": "怎"
+        "meaning": "怎",
+        "sense": "怎"
       }
     ]
   },
@@ -852,31 +1286,129 @@
         "meaning": "停止"
       },
       {
+        "sentence": "取之於藍",
+        "starts": [
+          2
+        ],
+        "term": "於",
+        "meaning": "從",
+        "added": true,
+        "focus": true,
+        "sense": "從"
+      },
+      {
+        "sentence": "而青於藍",
+        "starts": [
+          2
+        ],
+        "term": "於",
+        "meaning": "比",
+        "added": true,
+        "focus": true,
+        "sense": "比"
+      },
+      {
         "sentence": "木直中繩",
         "starts": [
           2
         ],
         "term": "中",
-        "meaning": "符合"
+        "meaning": "符合",
+        "exam": [
+          2023,
+          2,
+          ""
+        ],
+        "focus": true
       },
       {
-        "sentence": "金就礪則利",
+        "sentence": "輮以為輪",
         "starts": [
           0
         ],
-        "term": "金",
+        "term": "輮",
+        "meaning": "使木材彎曲",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "雖有槁暴",
+        "starts": [
+          1
+        ],
+        "term": "有",
+        "meaning": "通「又」，再",
+        "added": true,
+        "focus": true,
+        "sense": "通「又」，再"
+      },
+      {
+        "sentence": "不復挺者",
+        "starts": [
+          2
+        ],
+        "term": "挺",
+        "meaning": "直",
+        "added": true
+      },
+      {
+        "sentence": "金就礪則利",
+        "starts": [
+          0
+        ],
+        "term": "金",
         "meaning": "刀劍"
       },
       {
-        "sentence": "君子博學而日參省乎己",
+        "sentence": "金就礪則利",
+        "starts": [
+          1
+        ],
+        "term": "就",
+        "meaning": "接近、靠近",
+        "added": true,
+        "focus": true,
+        "sense": "接近、靠近"
+      },
+      {
+        "sentence": "金就礪則利",
+        "starts": [
+          4
+        ],
+        "term": "利",
+        "meaning": "鋒利",
+        "added": true,
+        "sense": "鋒利"
+      },
+      {
+        "sentence": "君子博學而日參省乎己",
+        "starts": [
+          5
+        ],
+        "term": "日",
+        "meaning": "每天",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "君子博學而日參省乎己",
+        "starts": [
+          6
+        ],
+        "term": "參",
+        "meaning": "檢驗",
+        "added": true
+      },
+      {
+        "sentence": "君子博學而日參省乎己",
         "starts": [
           7
         ],
-        "term": "省",
+        "term": "省",
         "meaning": "反省"
       },
       {
-        "sentence": "則知明而行無過矣",
+        "sentence": "則知明而行無過矣",
         "starts": [
           1
         ],
@@ -884,12 +1416,28 @@
         "meaning": "智慧明達"
       },
       {
-        "sentence": "不如須臾之所學也",
+        "sentence": "不如須臾之所學也",
         "starts": [
           2
         ],
         "term": "須臾",
-        "meaning": "片刻"
+        "meaning": "片刻",
+        "exam": [
+          2019,
+          1,
+          "i"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "吾嘗跂而望矣",
+        "starts": [
+          2
+        ],
+        "term": "跂",
+        "meaning": "踮起腳跟",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "聲非加疾也，而聞者彰",
@@ -897,7 +1445,13 @@
           3
         ],
         "term": "疾",
-        "meaning": "嘹亮"
+        "meaning": "洪亮",
+        "exam": [
+          2026,
+          1,
+          "i"
+        ],
+        "focus": true
       },
       {
         "sentence": "聲非加疾也，而聞者彰",
@@ -905,15 +1459,46 @@
           9
         ],
         "term": "彰",
-        "meaning": "清楚"
+        "meaning": "清楚",
+        "sense": "清楚"
       },
       {
-        "sentence": "假輿馬者，非利足也",
+        "sentence": "假輿馬者，非利足也",
         "starts": [
           0
         ],
         "term": "假",
         "meaning": "假借"
+      },
+      {
+        "sentence": "非利足也",
+        "starts": [
+          1
+        ],
+        "term": "利",
+        "meaning": "敏捷",
+        "added": true,
+        "sense": "敏捷"
+      },
+      {
+        "sentence": "而致千里",
+        "starts": [
+          1
+        ],
+        "term": "致",
+        "meaning": "到達",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "非能水也",
+        "starts": [
+          2
+        ],
+        "term": "水",
+        "meaning": "游泳",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "非能水也，而絕江河",
@@ -924,7 +1509,7 @@
         "meaning": "橫渡"
       },
       {
-        "sentence": "君子生非異也",
+        "sentence": "君子生非異也",
         "starts": [
           2
         ],
@@ -932,7 +1517,17 @@
         "meaning": "天性"
       },
       {
-        "sentence": "駑馬十駕，功在不舍",
+        "sentence": "無以至千里",
+        "starts": [
+          0
+        ],
+        "term": "無以",
+        "meaning": "沒有辦法",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "駑馬十駕，功在不舍",
         "starts": [
           0
         ],
@@ -940,7 +1535,7 @@
         "meaning": "劣馬"
       },
       {
-        "sentence": "鍥而舍之，朽木不折",
+        "sentence": "鍥而舍之，朽木不折",
         "starts": [
           0
         ],
@@ -948,12 +1543,54 @@
         "meaning": "雕刻"
       },
       {
+        "sentence": "鍥而不舍",
+        "starts": [
+          3
+        ],
+        "term": "舍",
+        "meaning": "停止、放棄",
+        "added": true,
+        "sense": "放棄"
+      },
+      {
+        "sentence": "上食埃土",
+        "starts": [
+          0
+        ],
+        "term": "上",
+        "meaning": "向上",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "下飲黃泉",
+        "starts": [
+          0
+        ],
+        "term": "下",
+        "meaning": "向下",
+        "added": true,
+        "focus": true,
+        "sense": "向下"
+      },
+      {
         "sentence": "用心一也",
         "starts": [
           2
         ],
         "term": "一",
-        "meaning": "專一"
+        "meaning": "專一",
+        "sense": "專一"
+      },
+      {
+        "sentence": "蟹六跪而二螯",
+        "starts": [
+          2
+        ],
+        "term": "跪",
+        "meaning": "腳",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "用心躁也",
@@ -970,12 +1607,66 @@
     "title": "廉頗藺相如列傳",
     "rows": [
       {
+        "sentence": "以勇氣聞於諸侯",
+        "starts": [
+          3
+        ],
+        "term": "聞",
+        "meaning": "聞名",
+        "added": true,
+        "focus": true,
+        "sense": "聞名"
+      },
+      {
+        "sentence": "使人遺趙王書",
+        "starts": [
+          2
+        ],
+        "term": "遺",
+        "meaning": "送給",
+        "added": true,
+        "focus": true,
+        "sense": "送給"
+      },
+      {
+        "sentence": "願以十五城請易璧",
+        "starts": [
+          6
+        ],
+        "term": "易",
+        "meaning": "交換",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "秦城恐不可得，徒見欺",
         "starts": [
           7
         ],
         "term": "徒",
-        "meaning": "白白"
+        "meaning": "白白",
+        "sense": "白白"
+      },
+      {
+        "sentence": "徒見欺",
+        "starts": [
+          1
+        ],
+        "term": "見",
+        "meaning": "被",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "即患秦兵之來",
+        "starts": [
+          1
+        ],
+        "term": "患",
+        "meaning": "憂慮",
+        "added": true,
+        "focus": true,
+        "sense": "憂慮"
       },
       {
         "sentence": "求人可使報秦者",
@@ -983,7 +1674,17 @@
           3
         ],
         "term": "使",
-        "meaning": "出使"
+        "meaning": "出使",
+        "sense": "出使"
+      },
+      {
+        "sentence": "求人可使報秦者",
+        "starts": [
+          4
+        ],
+        "term": "報",
+        "meaning": "回覆",
+        "added": true
       },
       {
         "sentence": "竊計欲亡走燕",
@@ -1002,12 +1703,34 @@
         "meaning": "打算"
       },
       {
+        "sentence": "竊計欲亡走燕",
+        "starts": [
+          3
+        ],
+        "term": "亡",
+        "meaning": "逃亡",
+        "added": true,
+        "focus": true,
+        "sense": "逃亡"
+      },
+      {
+        "sentence": "竊計欲亡走燕",
+        "starts": [
+          4
+        ],
+        "term": "走",
+        "meaning": "奔往",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "而君幸於趙王",
         "starts": [
           2
         ],
         "term": "幸",
-        "meaning": "寵倖"
+        "meaning": "受寵愛",
+        "sense": "受寵愛"
       },
       {
         "sentence": "則幸得脫矣",
@@ -1015,7 +1738,38 @@
           1
         ],
         "term": "幸",
-        "meaning": "僥倖"
+        "meaning": "僥倖",
+        "sense": "僥倖"
+      },
+      {
+        "sentence": "曲在趙",
+        "starts": [
+          0
+        ],
+        "term": "曲",
+        "meaning": "理虧",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "均之二策",
+        "starts": [
+          0
+        ],
+        "term": "均",
+        "meaning": "衡量、比較",
+        "added": true
+      },
+      {
+        "sentence": "寧許以負秦曲",
+        "starts": [
+          3
+        ],
+        "term": "負",
+        "meaning": "使……承擔",
+        "added": true,
+        "focus": true,
+        "sense": "使……承擔"
       },
       {
         "sentence": "王必無人，臣願奉璧往使",
@@ -1026,12 +1780,44 @@
         "meaning": "假如"
       },
       {
+        "sentence": "臣請完璧歸趙",
+        "starts": [
+          2
+        ],
+        "term": "完",
+        "meaning": "使……完整",
+        "added": true,
+        "sense": "使……完整"
+      },
+      {
+        "sentence": "相如奉璧奏秦王",
+        "starts": [
+          4
+        ],
+        "term": "奏",
+        "meaning": "進獻",
+        "added": true,
+        "focus": true,
+        "sense": "進獻"
+      },
+      {
+        "sentence": "請指示王",
+        "starts": [
+          1
+        ],
+        "term": "指示",
+        "meaning": "指給……看",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "王授璧，相如因持璧卻立",
         "starts": [
           6
         ],
         "term": "因",
-        "meaning": "隨即"
+        "meaning": "隨即",
+        "sense": "隨即"
       },
       {
         "sentence": "秦貪，負其彊，以空言求璧",
@@ -1039,7 +1825,39 @@
           3
         ],
         "term": "負",
-        "meaning": "恃著"
+        "meaning": "倚仗",
+        "focus": true,
+        "sense": "倚仗"
+      },
+      {
+        "sentence": "禮節甚倨",
+        "starts": [
+          3
+        ],
+        "term": "倨",
+        "meaning": "傲慢",
+        "added": true,
+        "exam": [
+          2018,
+          1,
+          "ii"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "大王必欲急臣",
+        "starts": [
+          4
+        ],
+        "term": "急",
+        "meaning": "逼迫",
+        "added": true,
+        "exam": [
+          2025,
+          1,
+          "ii"
+        ],
+        "focus": true
       },
       {
         "sentence": "相如持其璧睨柱",
@@ -1052,18 +1870,59 @@
       {
         "sentence": "乃辭謝固請",
         "starts": [
+          2
+        ],
+        "term": "謝",
+        "meaning": "道歉",
+        "added": true
+      },
+      {
+        "sentence": "乃辭謝固請",
+        "starts": [
           3
         ],
         "term": "固",
-        "meaning": "堅決"
+        "meaning": "堅決",
+        "focus": true,
+        "sense": "堅決"
       },
       {
-        "sentence": "相如度秦王特以詐詳為予趙城",
+        "sentence": "相如度秦王特以詐佯為予趙城",
         "starts": [
           2
         ],
         "term": "度",
-        "meaning": "猜度"
+        "meaning": "猜度",
+        "sense": "猜度"
+      },
+      {
+        "sentence": "特以詐佯為予趙城",
+        "starts": [
+          0
+        ],
+        "term": "特",
+        "meaning": "只是",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "特以詐佯為予趙城",
+        "starts": [
+          3
+        ],
+        "term": "佯",
+        "meaning": "假裝",
+        "added": true
+      },
+      {
+        "sentence": "舍相如廣成傳",
+        "starts": [
+          0
+        ],
+        "term": "舍",
+        "meaning": "安置住宿",
+        "added": true,
+        "sense": "安置住宿"
       },
       {
         "sentence": "決負約不償城",
@@ -1071,7 +1930,9 @@
           1
         ],
         "term": "負",
-        "meaning": "違背"
+        "meaning": "違背",
+        "focus": true,
+        "sense": "違背"
       },
       {
         "sentence": "乃使其從者衣褐",
@@ -1079,7 +1940,54 @@
           5
         ],
         "term": "衣",
-        "meaning": "穿上"
+        "meaning": "穿上",
+        "exam": [
+          2019,
+          1,
+          "ii"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "懷其璧",
+        "starts": [
+          0
+        ],
+        "term": "懷",
+        "meaning": "藏在懷裏",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "從徑道亡",
+        "starts": [
+          1
+        ],
+        "term": "徑道",
+        "meaning": "小路",
+        "added": true
+      },
+      {
+        "sentence": "引趙使者藺相如",
+        "starts": [
+          0
+        ],
+        "term": "引",
+        "meaning": "引見",
+        "added": true,
+        "focus": true,
+        "sense": "引見"
+      },
+      {
+        "sentence": "臣請就湯鑊",
+        "starts": [
+          2
+        ],
+        "term": "就",
+        "meaning": "走向、接受",
+        "added": true,
+        "focus": true,
+        "sense": "走向、接受"
       },
       {
         "sentence": "唯大王與群臣孰計議之",
@@ -1087,7 +1995,19 @@
           6
         ],
         "term": "孰",
-        "meaning": "仔細"
+        "meaning": "仔細",
+        "focus": true,
+        "sense": "仔細"
+      },
+      {
+        "sentence": "卒廷見相如",
+        "starts": [
+          1
+        ],
+        "term": "廷",
+        "meaning": "在朝廷上",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "卒廷見相如，畢禮而歸之",
@@ -1098,12 +2018,53 @@
         "meaning": "完成"
       },
       {
+        "sentence": "畢禮而歸之",
+        "starts": [
+          3
+        ],
+        "term": "歸",
+        "meaning": "使……回去",
+        "added": true,
+        "focus": true,
+        "sense": "使……回去"
+      },
+      {
+        "sentence": "明年，復攻趙",
+        "starts": [
+          0
+        ],
+        "term": "明年",
+        "meaning": "第二年",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "趙王遂行，相如從",
         "starts": [
           2
         ],
         "term": "遂",
         "meaning": "於是"
+      },
+      {
+        "sentence": "請奏瑟",
+        "starts": [
+          1
+        ],
+        "term": "奏",
+        "meaning": "演奏",
+        "added": true,
+        "focus": true,
+        "sense": "演奏"
+      },
+      {
+        "sentence": "趙王鼓瑟",
+        "starts": [
+          2
+        ],
+        "term": "鼓",
+        "meaning": "彈奏",
+        "added": true
       },
       {
         "sentence": "左右欲刃相如",
@@ -1130,12 +2091,142 @@
         "meaning": "嚇退"
       },
       {
+        "sentence": "相如顧召趙御史書曰",
+        "starts": [
+          2
+        ],
+        "term": "顧",
+        "meaning": "回頭",
+        "added": true,
+        "focus": true,
+        "sense": "回頭"
+      },
+      {
         "sentence": "且相如素賤人，吾羞",
         "starts": [
           3
         ],
         "term": "素",
         "meaning": "一向"
+      },
+      {
+        "sentence": "宣言曰",
+        "starts": [
+          0
+        ],
+        "term": "宣言",
+        "meaning": "公開揚言",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "相如引車避匿",
+        "starts": [
+          2
+        ],
+        "term": "引",
+        "meaning": "調轉",
+        "added": true,
+        "focus": true,
+        "sense": "調轉"
+      },
+      {
+        "sentence": "臣所以去親戚而事君者",
+        "starts": [
+          3
+        ],
+        "term": "去",
+        "meaning": "離開",
+        "added": true,
+        "focus": true,
+        "sense": "離開"
+      },
+      {
+        "sentence": "臣所以去親戚而事君者",
+        "starts": [
+          4
+        ],
+        "term": "親戚",
+        "meaning": "親屬，包括父母兄弟",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "公之視廉將軍孰與秦王",
+        "starts": [
+          6
+        ],
+        "term": "孰與",
+        "meaning": "與……相比，誰更……",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "顧吾念之",
+        "starts": [
+          0
+        ],
+        "term": "顧",
+        "meaning": "只是、不過",
+        "added": true,
+        "focus": true,
+        "sense": "只是、不過"
+      },
+      {
+        "sentence": "先國家之急而後私讎也",
+        "starts": [
+          0
+        ],
+        "term": "先",
+        "meaning": "以……為先",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "先國家之急而後私讎也",
+        "starts": [
+          6
+        ],
+        "term": "後",
+        "meaning": "以……為後",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "肉袒負荊",
+        "starts": [
+          2
+        ],
+        "term": "負",
+        "meaning": "背着",
+        "added": true,
+        "focus": true,
+        "sense": "背着"
+      },
+      {
+        "sentence": "因賓客至藺相如門謝罪",
+        "starts": [
+          0
+        ],
+        "term": "因",
+        "meaning": "通過、經由",
+        "added": true,
+        "sense": "通過、經由"
+      },
+      {
+        "sentence": "卒相與驩",
+        "starts": [
+          0
+        ],
+        "term": "卒",
+        "meaning": "終於、最後",
+        "added": true,
+        "exam": [
+          2026,
+          1,
+          "iii"
+        ],
+        "focus": true
       },
       {
         "sentence": "卒相與驩，為刎頸之交",
@@ -1152,12 +2243,83 @@
     "title": "師說",
     "rows": [
       {
+        "sentence": "古之學者必有師",
+        "starts": [
+          2
+        ],
+        "term": "學者",
+        "meaning": "求學的人",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "師者，所以傳道",
+        "starts": [
+          3
+        ],
+        "term": "所以",
+        "meaning": "用來……的",
+        "added": true,
+        "focus": true,
+        "sense": "用來……的"
+      },
+      {
         "sentence": "所以傳道、受業、解惑也",
         "starts": [
           5
         ],
         "term": "受",
-        "meaning": "教授"
+        "meaning": "教授",
+        "sense": "教授"
+      },
+      {
+        "sentence": "人非生而知之者",
+        "starts": [
+          4
+        ],
+        "term": "知",
+        "meaning": "知道、懂得",
+        "added": true,
+        "focus": true,
+        "sense": "知道、懂得"
+      },
+      {
+        "sentence": "孰能無惑",
+        "starts": [
+          0
+        ],
+        "term": "孰",
+        "meaning": "誰",
+        "added": true,
+        "exam": [
+          2018,
+          1,
+          "iv"
+        ],
+        "focus": true,
+        "sense": "誰"
+      },
+      {
+        "sentence": "其聞道也",
+        "starts": [
+          1
+        ],
+        "term": "聞",
+        "meaning": "懂得、領悟",
+        "added": true,
+        "focus": true,
+        "sense": "懂得、領悟"
+      },
+      {
+        "sentence": "其聞道也",
+        "starts": [
+          2
+        ],
+        "term": "道",
+        "meaning": "道理",
+        "added": true,
+        "focus": true,
+        "sense": "道理"
       },
       {
         "sentence": "其聞道也，固先乎吾",
@@ -1165,7 +2327,19 @@
           5
         ],
         "term": "固",
-        "meaning": "本來"
+        "meaning": "本來",
+        "focus": true,
+        "sense": "本來"
+      },
+      {
+        "sentence": "吾從而師之",
+        "starts": [
+          1
+        ],
+        "term": "從",
+        "meaning": "跟隨",
+        "added": true,
+        "sense": "跟隨"
       },
       {
         "sentence": "吾從而師之",
@@ -1173,7 +2347,34 @@
           3
         ],
         "term": "師",
-        "meaning": "從師(v.)"
+        "meaning": "以……為師",
+        "focus": true
+      },
+      {
+        "sentence": "夫庸知其年之先後生於吾乎",
+        "starts": [
+          1
+        ],
+        "term": "庸",
+        "meaning": "何必、何須",
+        "added": true,
+        "exam": [
+          2020,
+          1,
+          "iii"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "無貴無賤",
+        "starts": [
+          0
+        ],
+        "term": "無",
+        "meaning": "不論",
+        "added": true,
+        "focus": true,
+        "sense": "不論"
       },
       {
         "sentence": "其出人也遠矣",
@@ -1181,7 +2382,27 @@
           1
         ],
         "term": "出",
-        "meaning": "超越"
+        "meaning": "超越",
+        "sense": "超越"
+      },
+      {
+        "sentence": "猶且從師而問焉",
+        "starts": [
+          0
+        ],
+        "term": "猶且",
+        "meaning": "尚且",
+        "added": true
+      },
+      {
+        "sentence": "今之眾人",
+        "starts": [
+          2
+        ],
+        "term": "眾人",
+        "meaning": "一般人",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "其下聖人也亦遠矣",
@@ -1189,7 +2410,19 @@
           1
         ],
         "term": "下",
-        "meaning": "不及"
+        "meaning": "不及",
+        "focus": true,
+        "sense": "不及"
+      },
+      {
+        "sentence": "而恥學於師",
+        "starts": [
+          1
+        ],
+        "term": "恥",
+        "meaning": "以……為恥",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "是故聖益聖，愚益愚",
@@ -1201,12 +2434,64 @@
         "meaning": "越來越"
       },
       {
+        "sentence": "聖人之所以為聖",
+        "starts": [
+          3
+        ],
+        "term": "所以",
+        "meaning": "……的原因",
+        "added": true,
+        "focus": true,
+        "sense": "……的原因"
+      },
+      {
+        "sentence": "愛其子",
+        "starts": [
+          0
+        ],
+        "term": "愛",
+        "meaning": "疼愛",
+        "added": true,
+        "focus": true,
+        "sense": "疼愛"
+      },
+      {
         "sentence": "於其身也則恥師焉，惑矣",
         "starts": [
           9
         ],
         "term": "惑",
         "meaning": "糊塗"
+      },
+      {
+        "sentence": "小學而大遺",
+        "starts": [
+          0
+        ],
+        "term": "小學",
+        "meaning": "學習小的方面，指句讀",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "小學而大遺",
+        "starts": [
+          4
+        ],
+        "term": "遺",
+        "meaning": "遺漏、放棄",
+        "added": true,
+        "focus": true,
+        "sense": "遺漏、放棄"
+      },
+      {
+        "sentence": "士大夫之族",
+        "starts": [
+          4
+        ],
+        "term": "族",
+        "meaning": "一類人",
+        "added": true
       },
       {
         "sentence": "官盛則近諛",
@@ -1249,6 +2534,35 @@
         "meaning": "固定"
       },
       {
+        "sentence": "弟子不必不如師",
+        "starts": [
+          2
+        ],
+        "term": "不必",
+        "meaning": "不一定",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "術業有專攻",
+        "starts": [
+          4
+        ],
+        "term": "攻",
+        "meaning": "學習、研究",
+        "added": true
+      },
+      {
+        "sentence": "不拘於時",
+        "starts": [
+          1
+        ],
+        "term": "拘",
+        "meaning": "拘束、限制",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "余嘉其能行古道",
         "starts": [
           1
@@ -1279,12 +2593,41 @@
         "meaning": "駕崩"
       },
       {
+        "sentence": "益州疲弊",
+        "starts": [
+          2
+        ],
+        "term": "疲弊",
+        "meaning": "人力疲乏、物力困乏",
+        "added": true
+      },
+      {
+        "sentence": "此誠危急存亡之秋也",
+        "starts": [
+          1
+        ],
+        "term": "誠",
+        "meaning": "實在、確實",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "此誠危急存亡之秋也",
+        "starts": [
+          7
+        ],
+        "term": "秋",
+        "meaning": "時候",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "蓋追先帝之殊遇",
         "starts": [
           0
         ],
         "term": "蓋",
-        "meaning": "乃是"
+        "meaning": "原來是、乃是"
       },
       {
         "sentence": "蓋追先帝之殊遇",
@@ -1295,12 +2638,31 @@
         "meaning": "追念"
       },
       {
+        "sentence": "蓋追先帝之殊遇",
+        "starts": [
+          5
+        ],
+        "term": "殊遇",
+        "meaning": "特別的厚待",
+        "added": true
+      },
+      {
         "sentence": "誠宜開張聖聽",
         "starts": [
           1
         ],
         "term": "宜",
         "meaning": "應該"
+      },
+      {
+        "sentence": "誠宜開張聖聽",
+        "starts": [
+          2
+        ],
+        "term": "開張",
+        "meaning": "擴大",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "以光先帝遺德",
@@ -1316,7 +2678,7 @@
           0
         ],
         "term": "恢弘",
-        "meaning": "擴大"
+        "meaning": "擴大、發揚"
       },
       {
         "sentence": "恢弘志士之氣",
@@ -1325,6 +2687,24 @@
         ],
         "term": "氣",
         "meaning": "志氣"
+      },
+      {
+        "sentence": "妄自菲薄",
+        "starts": [
+          2
+        ],
+        "term": "菲薄",
+        "meaning": "輕視",
+        "added": true
+      },
+      {
+        "sentence": "引喻失義",
+        "starts": [
+          0
+        ],
+        "term": "引喻",
+        "meaning": "稱引譬喻、說話",
+        "added": true
       },
       {
         "sentence": "引喻失義",
@@ -1356,7 +2736,7 @@
           2
         ],
         "term": "臧",
-        "meaning": "表揚"
+        "meaning": "好、善（指表現良好者）"
       },
       {
         "sentence": "陟罰臧否",
@@ -1364,7 +2744,22 @@
           3
         ],
         "term": "否",
-        "meaning": "批評"
+        "meaning": "不好、惡（指表現不佳者）",
+        "exam": [
+          2018,
+          1,
+          "iii"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "作姦犯科",
+        "starts": [
+          3
+        ],
+        "term": "科",
+        "meaning": "法令",
+        "added": true
       },
       {
         "sentence": "宜付有司",
@@ -1373,6 +2768,16 @@
         ],
         "term": "有司",
         "meaning": "專職官員"
+      },
+      {
+        "sentence": "以昭陛下平明之治",
+        "starts": [
+          1
+        ],
+        "term": "昭",
+        "meaning": "彰顯",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "以昭陛下平明之治",
@@ -1412,7 +2817,29 @@
           7
         ],
         "term": "遺",
-        "meaning": "留給"
+        "meaning": "留給",
+        "focus": true,
+        "sense": "留給"
+      },
+      {
+        "sentence": "愚以為宮中之事",
+        "starts": [
+          1
+        ],
+        "term": "以為",
+        "meaning": "認為",
+        "added": true,
+        "sense": "認為"
+      },
+      {
+        "sentence": "宮中之事",
+        "starts": [
+          3
+        ],
+        "term": "事",
+        "meaning": "事情",
+        "added": true,
+        "sense": "事情"
       },
       {
         "sentence": "悉以咨之",
@@ -1439,6 +2866,16 @@
         "meaning": "彌補"
       },
       {
+        "sentence": "裨補闕漏",
+        "starts": [
+          2
+        ],
+        "term": "闕",
+        "meaning": "通「缺」，缺失",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "性行淑均",
         "starts": [
           2
@@ -1461,6 +2898,62 @@
         ],
         "term": "行陣",
         "meaning": "部隊"
+      },
+      {
+        "sentence": "親賢臣",
+        "starts": [
+          0
+        ],
+        "term": "親",
+        "meaning": "親近",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "遠小人",
+        "starts": [
+          0
+        ],
+        "term": "遠",
+        "meaning": "疏遠",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "此先漢所以興隆也",
+        "starts": [
+          3
+        ],
+        "term": "所以",
+        "meaning": "……的原因",
+        "added": true,
+        "focus": true,
+        "sense": "……的原因"
+      },
+      {
+        "sentence": "未嘗不歎息痛恨",
+        "starts": [
+          5
+        ],
+        "term": "痛恨",
+        "meaning": "痛惜、遺憾",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "此悉貞良死節之臣",
+        "starts": [
+          1
+        ],
+        "term": "悉",
+        "meaning": "全部、都是",
+        "added": true,
+        "exam": [
+          2020,
+          1,
+          "ii"
+        ],
+        "focus": true
       },
       {
         "sentence": "此悉貞良死節之臣",
@@ -1492,7 +2985,13 @@
           0
         ],
         "term": "躬",
-        "meaning": "親自"
+        "meaning": "親自",
+        "exam": [
+          2019,
+          1,
+          "iii"
+        ],
+        "focus": true
       },
       {
         "sentence": "苟全性命於亂世",
@@ -1516,7 +3015,42 @@
           5
         ],
         "term": "卑鄙",
-        "meaning": "低賤鄙俗"
+        "meaning": "身分低微、見識淺陋"
+      },
+      {
+        "sentence": "先帝不以臣卑鄙",
+        "starts": [
+          5
+        ],
+        "term": "卑",
+        "meaning": "身分低微",
+        "added": true,
+        "exam": [
+          2025,
+          1,
+          "iii"
+        ],
+        "focus": true,
+        "sense": "身分低微"
+      },
+      {
+        "sentence": "先帝不以臣卑鄙",
+        "starts": [
+          6
+        ],
+        "term": "鄙",
+        "meaning": "見識淺陋",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "猥自枉屈",
+        "starts": [
+          0
+        ],
+        "term": "猥",
+        "meaning": "辱，謙稱對方屈尊",
+        "added": true
       },
       {
         "sentence": "猥自枉屈",
@@ -1532,7 +3066,19 @@
           1
         ],
         "term": "顧",
-        "meaning": "訪問"
+        "meaning": "拜訪",
+        "focus": true,
+        "sense": "拜訪"
+      },
+      {
+        "sentence": "由是感激",
+        "starts": [
+          2
+        ],
+        "term": "感激",
+        "meaning": "感動振奮",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "遂許先帝以驅馳",
@@ -1541,6 +3087,16 @@
         ],
         "term": "許",
         "meaning": "答應"
+      },
+      {
+        "sentence": "遂許先帝以驅馳",
+        "starts": [
+          5
+        ],
+        "term": "驅馳",
+        "meaning": "奔走效勞",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "後值傾覆",
@@ -1557,6 +3113,17 @@
         ],
         "term": "爾",
         "meaning": "那"
+      },
+      {
+        "sentence": "二十有一年",
+        "starts": [
+          2
+        ],
+        "term": "有",
+        "meaning": "通「又」，連接整數和零數",
+        "added": true,
+        "focus": true,
+        "sense": "通「又」，連接整數和零數"
       },
       {
         "sentence": "故臨崩寄臣以大事也",
@@ -1583,12 +3150,23 @@
         "meaning": "沒有成效"
       },
       {
+        "sentence": "深入不毛",
+        "starts": [
+          2
+        ],
+        "term": "不毛",
+        "meaning": "不生草木的地方",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "當獎率三軍",
         "starts": [
           0
         ],
         "term": "當",
-        "meaning": "應當"
+        "meaning": "應當",
+        "sense": "應當"
       },
       {
         "sentence": "當獎率三軍",
@@ -1596,7 +3174,8 @@
           2
         ],
         "term": "率",
-        "meaning": "率領"
+        "meaning": "率領",
+        "sense": "率領"
       },
       {
         "sentence": "庶竭駑鈍",
@@ -1623,6 +3202,25 @@
         "meaning": "庸劣"
       },
       {
+        "sentence": "攘除姦凶",
+        "starts": [
+          0
+        ],
+        "term": "攘除",
+        "meaning": "排除、剷除",
+        "added": true
+      },
+      {
+        "sentence": "斟酌損益",
+        "starts": [
+          2
+        ],
+        "term": "損益",
+        "meaning": "減少和增加",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "則責攸之、禕、允等之慢",
         "starts": [
           10
@@ -1636,7 +3234,18 @@
           1
         ],
         "term": "彰",
-        "meaning": "彰顯"
+        "meaning": "彰顯",
+        "sense": "彰顯"
+      },
+      {
+        "sentence": "以彰其咎",
+        "starts": [
+          3
+        ],
+        "term": "咎",
+        "meaning": "過失、罪過",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "以諮諏善道",
@@ -1685,6 +3294,16 @@
     "title": "始得西山宴遊記",
     "rows": [
       {
+        "sentence": "自余為僇人",
+        "starts": [
+          0
+        ],
+        "term": "自",
+        "meaning": "自從",
+        "added": true,
+        "sense": "自從"
+      },
+      {
         "sentence": "自余為僇人，居是州",
         "starts": [
           3
@@ -1698,7 +3317,13 @@
           7
         ],
         "term": "是",
-        "meaning": "這"
+        "meaning": "這",
+        "exam": [
+          2024,
+          1,
+          "i"
+        ],
+        "focus": true
       },
       {
         "sentence": "恒惴慄",
@@ -1743,10 +3368,21 @@
       {
         "sentence": "日與其徒上高山",
         "starts": [
+          0
+        ],
+        "term": "日",
+        "meaning": "每天",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "日與其徒上高山",
+        "starts": [
           3
         ],
         "term": "徒",
-        "meaning": "同伴"
+        "meaning": "同伴",
+        "sense": "同伴"
       },
       {
         "sentence": "上高山，入深林，窮迴溪",
@@ -1754,7 +3390,8 @@
           8
         ],
         "term": "窮",
-        "meaning": "窮盡"
+        "meaning": "窮盡",
+        "sense": "窮盡"
       },
       {
         "sentence": "上高山，入深林，窮迴溪",
@@ -1781,12 +3418,24 @@
         "meaning": "倒盡"
       },
       {
+        "sentence": "更相枕以卧",
+        "starts": [
+          0
+        ],
+        "term": "更相",
+        "meaning": "互相、交替",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "意有所極，夢亦同趣",
         "starts": [
           3
         ],
         "term": "極",
-        "meaning": "到"
+        "meaning": "到",
+        "focus": true,
+        "sense": "到達、直通"
       },
       {
         "sentence": "意有所極，夢亦同趣",
@@ -1797,12 +3446,33 @@
         "meaning": "往"
       },
       {
+        "sentence": "以為凡是州之山",
+        "starts": [
+          2
+        ],
+        "term": "凡",
+        "meaning": "所有",
+        "added": true
+      },
+      {
+        "sentence": "皆我有也",
+        "starts": [
+          2
+        ],
+        "term": "有",
+        "meaning": "領略、享有",
+        "added": true,
+        "focus": true,
+        "sense": "領略、享有"
+      },
+      {
         "sentence": "望西山，始指異之",
         "starts": [
           6
         ],
         "term": "異",
-        "meaning": "感到奇特"
+        "meaning": "感到奇特",
+        "sense": "感到奇特"
       },
       {
         "sentence": "緣染溪，斫榛莽",
@@ -1827,6 +3497,16 @@
         ],
         "term": "遨",
         "meaning": "遠望"
+      },
+      {
+        "sentence": "箕踞而遨",
+        "starts": [
+          0
+        ],
+        "term": "箕",
+        "meaning": "像簸箕一樣",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "攢蹙累積，莫得遯隱",
@@ -1866,7 +3546,17 @@
           8
         ],
         "term": "一",
-        "meaning": "一體"
+        "meaning": "一體",
+        "sense": "一體"
+      },
+      {
+        "sentence": "然後知是山之特出",
+        "starts": [
+          6
+        ],
+        "term": "特出",
+        "meaning": "超出一般",
+        "added": true
       },
       {
         "sentence": "不與培塿為類",
@@ -1875,6 +3565,15 @@
         ],
         "term": "培塿",
         "meaning": "小山丘"
+      },
+      {
+        "sentence": "悠悠乎與顥氣俱",
+        "starts": [
+          6
+        ],
+        "term": "俱",
+        "meaning": "一起",
+        "added": true
       },
       {
         "sentence": "而莫得其涯",
@@ -1890,7 +3589,8 @@
           5
         ],
         "term": "窮",
-        "meaning": "盡頭"
+        "meaning": "盡頭",
+        "sense": "盡頭"
       },
       {
         "sentence": "引觴滿酌",
@@ -1898,7 +3598,58 @@
           0
         ],
         "term": "引",
-        "meaning": "拿起"
+        "meaning": "拿起",
+        "focus": true,
+        "sense": "拿起"
+      },
+      {
+        "sentence": "頹然就醉",
+        "starts": [
+          0
+        ],
+        "term": "頹然",
+        "meaning": "醉倒的樣子",
+        "added": true
+      },
+      {
+        "sentence": "頹然就醉",
+        "starts": [
+          2
+        ],
+        "term": "就",
+        "meaning": "進入醉態",
+        "added": true,
+        "focus": true,
+        "sense": "進入醉態"
+      },
+      {
+        "sentence": "而猶不欲歸",
+        "starts": [
+          1
+        ],
+        "term": "猶",
+        "meaning": "仍然",
+        "added": true
+      },
+      {
+        "sentence": "心凝形釋",
+        "starts": [
+          3
+        ],
+        "term": "釋",
+        "meaning": "解脫",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "與萬化冥合",
+        "starts": [
+          3
+        ],
+        "term": "冥合",
+        "meaning": "不知不覺地融為一體",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "然後知吾嚮之未始遊",
@@ -1906,7 +3657,24 @@
           4
         ],
         "term": "嚮",
-        "meaning": "以前"
+        "meaning": "以前",
+        "exam": [
+          2023,
+          1,
+          "ii"
+        ],
+        "focus": true,
+        "sense": "以前"
+      },
+      {
+        "sentence": "然後知吾嚮之未始遊",
+        "starts": [
+          6
+        ],
+        "term": "未始",
+        "meaning": "未曾",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "故為之文以志",
@@ -1922,7 +3690,14 @@
           5
         ],
         "term": "志",
-        "meaning": "記載"
+        "meaning": "記載",
+        "exam": [
+          2025,
+          1,
+          "iv"
+        ],
+        "focus": true,
+        "sense": "記載"
       }
     ]
   },
@@ -1947,12 +3722,31 @@
         "meaning": "到"
       },
       {
+        "sentence": "越明年",
+        "starts": [
+          1
+        ],
+        "term": "明年",
+        "meaning": "第二年",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "百廢具興",
         "starts": [
           2
         ],
         "term": "具",
         "meaning": "俱"
+      },
+      {
+        "sentence": "乃重修岳陽樓",
+        "starts": [
+          0
+        ],
+        "term": "乃",
+        "meaning": "於是",
+        "added": true
       },
       {
         "sentence": "增其舊制",
@@ -1968,7 +3762,23 @@
           0
         ],
         "term": "屬",
-        "meaning": "委託"
+        "meaning": "囑咐、囑託",
+        "exam": [
+          2020,
+          1,
+          "i"
+        ],
+        "focus": true
+      },
+      {
+        "sentence": "屬予作文以記之",
+        "starts": [
+          2
+        ],
+        "term": "作文",
+        "meaning": "寫文章",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "予觀夫巴陵勝狀",
@@ -2000,7 +3810,19 @@
           6
         ],
         "term": "大",
-        "meaning": "壯麗"
+        "meaning": "壯麗",
+        "focus": true,
+        "sense": "壯麗"
+      },
+      {
+        "sentence": "此則岳陽樓之大觀也",
+        "starts": [
+          6
+        ],
+        "term": "大觀",
+        "meaning": "雄偉的景象",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "前人之述備矣",
@@ -2009,6 +3831,17 @@
         ],
         "term": "備",
         "meaning": "詳盡"
+      },
+      {
+        "sentence": "南極瀟湘",
+        "starts": [
+          1
+        ],
+        "term": "極",
+        "meaning": "到達、直通",
+        "added": true,
+        "focus": true,
+        "sense": "到達、直通"
       },
       {
         "sentence": "遷客騷人",
@@ -2033,6 +3866,16 @@
         ],
         "term": "會",
         "meaning": "聚會"
+      },
+      {
+        "sentence": "得無異乎",
+        "starts": [
+          0
+        ],
+        "term": "得無",
+        "meaning": "恐怕……吧",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "霪雨霏霏",
@@ -2072,7 +3915,7 @@
           3
         ],
         "term": "號",
-        "meaning": "大叫"
+        "meaning": "呼嘯"
       },
       {
         "sentence": "濁浪排空",
@@ -2081,6 +3924,15 @@
         ],
         "term": "排空",
         "meaning": "衝向天空"
+      },
+      {
+        "sentence": "日星隱耀",
+        "starts": [
+          3
+        ],
+        "term": "耀",
+        "meaning": "光輝",
+        "added": true
       },
       {
         "sentence": "檣傾楫摧",
@@ -2099,12 +3951,34 @@
         "meaning": "船槳"
       },
       {
+        "sentence": "薄暮冥冥",
+        "starts": [
+          0
+        ],
+        "term": "薄",
+        "meaning": "接近",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "則有去國懷鄉",
         "starts": [
           2
         ],
         "term": "去",
-        "meaning": "離去"
+        "meaning": "離去",
+        "focus": true,
+        "sense": "離開"
+      },
+      {
+        "sentence": "去國懷鄉",
+        "starts": [
+          1
+        ],
+        "term": "國",
+        "meaning": "國都",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "憂讒畏譏",
@@ -2139,6 +4013,17 @@
         "meaning": "感慨"
       },
       {
+        "sentence": "感極而悲者矣",
+        "starts": [
+          1
+        ],
+        "term": "極",
+        "meaning": "到了極點",
+        "added": true,
+        "focus": true,
+        "sense": "到了極點"
+      },
+      {
         "sentence": "春和景明",
         "starts": [
           2
@@ -2153,6 +4038,25 @@
         ],
         "term": "驚",
         "meaning": "起"
+      },
+      {
+        "sentence": "沙鷗翔集",
+        "starts": [
+          3
+        ],
+        "term": "集",
+        "meaning": "停息、棲息",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "錦鱗游泳",
+        "starts": [
+          0
+        ],
+        "term": "錦鱗",
+        "meaning": "美麗的魚",
+        "added": true
       },
       {
         "sentence": "郁郁青青",
@@ -2171,12 +4075,105 @@
         "meaning": "茂盛"
       },
       {
+        "sentence": "而或長煙一空",
+        "starts": [
+          1
+        ],
+        "term": "或",
+        "meaning": "有時",
+        "added": true,
+        "focus": true,
+        "sense": "有時"
+      },
+      {
         "sentence": "長煙一空",
         "starts": [
           2
         ],
         "term": "一",
-        "meaning": "完全"
+        "meaning": "完全",
+        "sense": "完全"
+      },
+      {
+        "sentence": "此樂何極",
+        "starts": [
+          3
+        ],
+        "term": "極",
+        "meaning": "盡頭",
+        "added": true,
+        "focus": true,
+        "sense": "盡頭"
+      },
+      {
+        "sentence": "把酒臨風",
+        "starts": [
+          0
+        ],
+        "term": "把",
+        "meaning": "拿着、端着",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "把酒臨風",
+        "starts": [
+          2
+        ],
+        "term": "臨",
+        "meaning": "面對",
+        "added": true
+      },
+      {
+        "sentence": "予嘗求古仁人之心",
+        "starts": [
+          2
+        ],
+        "term": "求",
+        "meaning": "探求",
+        "added": true,
+        "focus": true,
+        "sense": "探求"
+      },
+      {
+        "sentence": "或異二者之為",
+        "starts": [
+          0
+        ],
+        "term": "或",
+        "meaning": "或許",
+        "added": true,
+        "focus": true,
+        "sense": "或許"
+      },
+      {
+        "sentence": "或異二者之為",
+        "starts": [
+          5
+        ],
+        "term": "為",
+        "meaning": "心境、表現",
+        "added": true,
+        "focus": true,
+        "sense": "心境、表現"
+      },
+      {
+        "sentence": "是進亦憂",
+        "starts": [
+          1
+        ],
+        "term": "進",
+        "meaning": "在朝廷任職",
+        "added": true
+      },
+      {
+        "sentence": "退亦憂",
+        "starts": [
+          0
+        ],
+        "term": "退",
+        "meaning": "遠離朝廷",
+        "added": true
       },
       {
         "sentence": "微斯人，吾誰與歸",
@@ -2192,7 +4189,9 @@
           7
         ],
         "term": "歸",
-        "meaning": "歸依"
+        "meaning": "歸依",
+        "focus": true,
+        "sense": "歸依"
       }
     ]
   },
@@ -2209,6 +4208,16 @@
         "meaning": "兵器"
       },
       {
+        "sentence": "非兵不利",
+        "starts": [
+          3
+        ],
+        "term": "利",
+        "meaning": "鋒利",
+        "added": true,
+        "sense": "鋒利"
+      },
+      {
         "sentence": "弊在賂秦",
         "starts": [
           0
@@ -2217,12 +4226,34 @@
         "meaning": "弊病"
       },
       {
+        "sentence": "賂秦而力虧",
+        "starts": [
+          4
+        ],
+        "term": "虧",
+        "meaning": "削弱",
+        "added": true
+      },
+      {
         "sentence": "破滅之道也",
         "starts": [
           3
         ],
         "term": "道",
-        "meaning": "因由"
+        "meaning": "因由",
+        "focus": true,
+        "sense": "因由"
+      },
+      {
+        "sentence": "或曰",
+        "starts": [
+          0
+        ],
+        "term": "或",
+        "meaning": "有人",
+        "added": true,
+        "focus": true,
+        "sense": "有人"
       },
       {
         "sentence": "六國互喪，率賂秦耶",
@@ -2230,7 +4261,9 @@
           3
         ],
         "term": "喪",
-        "meaning": "滅亡"
+        "meaning": "滅亡",
+        "focus": true,
+        "sense": "滅亡"
       },
       {
         "sentence": "六國互喪，率賂秦耶",
@@ -2238,7 +4271,14 @@
           5
         ],
         "term": "率",
-        "meaning": "全部"
+        "meaning": "全部",
+        "exam": [
+          2024,
+          1,
+          "ii"
+        ],
+        "focus": true,
+        "sense": "全部"
       },
       {
         "sentence": "蓋失強援",
@@ -2254,7 +4294,27 @@
           3
         ],
         "term": "完",
-        "meaning": "保全"
+        "meaning": "保全",
+        "sense": "保全"
+      },
+      {
+        "sentence": "較秦之所得",
+        "starts": [
+          0
+        ],
+        "term": "較",
+        "meaning": "比較",
+        "added": true
+      },
+      {
+        "sentence": "其實百倍",
+        "starts": [
+          0
+        ],
+        "term": "其實",
+        "meaning": "它的實際數量",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "諸侯之所亡",
@@ -2262,7 +4322,9 @@
           4
         ],
         "term": "亡",
-        "meaning": "喪失"
+        "meaning": "喪失",
+        "focus": true,
+        "sense": "喪失"
       },
       {
         "sentence": "諸侯之所大患",
@@ -2270,7 +4332,9 @@
           5
         ],
         "term": "患",
-        "meaning": "禍患"
+        "meaning": "禍患",
+        "focus": true,
+        "sense": "禍患"
       },
       {
         "sentence": "固不在戰矣",
@@ -2278,7 +4342,14 @@
           0
         ],
         "term": "固",
-        "meaning": "本來"
+        "meaning": "本來",
+        "exam": [
+          2018,
+          1,
+          "v"
+        ],
+        "focus": true,
+        "sense": "本來"
       },
       {
         "sentence": "思厥先祖父",
@@ -2287,6 +4358,16 @@
         ],
         "term": "厥",
         "meaning": "其"
+      },
+      {
+        "sentence": "思厥先祖父",
+        "starts": [
+          3
+        ],
+        "term": "祖父",
+        "meaning": "祖輩和父輩",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "暴霜露",
@@ -2302,7 +4383,26 @@
           0
         ],
         "term": "舉",
-        "meaning": "全部"
+        "meaning": "全部",
+        "sense": "全部"
+      },
+      {
+        "sentence": "舉以予人",
+        "starts": [
+          2
+        ],
+        "term": "予",
+        "meaning": "給予",
+        "added": true
+      },
+      {
+        "sentence": "然後得一夕安寢",
+        "starts": [
+          6
+        ],
+        "term": "寢",
+        "meaning": "睡覺",
+        "added": true
       },
       {
         "sentence": "暴秦之欲無厭",
@@ -2315,10 +4415,30 @@
       {
         "sentence": "奉之彌繁",
         "starts": [
+          0
+        ],
+        "term": "奉",
+        "meaning": "送給、奉送",
+        "added": true,
+        "sense": "送給、奉送"
+      },
+      {
+        "sentence": "奉之彌繁",
+        "starts": [
           2
         ],
         "term": "彌",
         "meaning": "越"
+      },
+      {
+        "sentence": "強弱勝負已判矣",
+        "starts": [
+          5
+        ],
+        "term": "判",
+        "meaning": "判明、確定",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "理固宜然",
@@ -2326,7 +4446,9 @@
           1
         ],
         "term": "固",
-        "meaning": "本來"
+        "meaning": "本來",
+        "focus": true,
+        "sense": "本來"
       },
       {
         "sentence": "理固宜然",
@@ -2342,7 +4464,8 @@
           2
         ],
         "term": "事",
-        "meaning": "侍奉"
+        "meaning": "侍奉",
+        "sense": "侍奉"
       },
       {
         "sentence": "齊人未嘗賂秦",
@@ -2358,7 +4481,8 @@
           0
         ],
         "term": "與",
-        "meaning": "親附"
+        "meaning": "親附",
+        "sense": "親附"
       },
       {
         "sentence": "始有遠略",
@@ -2367,6 +4491,16 @@
         ],
         "term": "略",
         "meaning": "謀略"
+      },
+      {
+        "sentence": "義不賂秦",
+        "starts": [
+          0
+        ],
+        "term": "義",
+        "meaning": "堅持道義",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "斯用兵之效也",
@@ -2398,7 +4532,9 @@
           3
         ],
         "term": "卻",
-        "meaning": "擊退"
+        "meaning": "擊退",
+        "focus": true,
+        "sense": "擊退"
       },
       {
         "sentence": "洎牧以讒誅",
@@ -2409,12 +4545,44 @@
         "meaning": "直到"
       },
       {
+        "sentence": "惜其用武而不終也",
+        "starts": [
+          6
+        ],
+        "term": "終",
+        "meaning": "堅持到底",
+        "added": true,
+        "focus": true,
+        "sense": "堅持到底"
+      },
+      {
+        "sentence": "革滅殆盡之際",
+        "starts": [
+          2
+        ],
+        "term": "殆",
+        "meaning": "幾乎",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "可謂智力孤危",
+        "starts": [
+          2
+        ],
+        "term": "智力",
+        "meaning": "智謀和國力",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "誠不得已",
         "starts": [
           0
         ],
         "term": "誠",
-        "meaning": "確實"
+        "meaning": "確實",
+        "focus": true
       },
       {
         "sentence": "向使三國各愛其地",
@@ -2425,12 +4593,44 @@
         "meaning": "假使"
       },
       {
+        "sentence": "三國各愛其地",
+        "starts": [
+          3
+        ],
+        "term": "愛",
+        "meaning": "愛惜",
+        "added": true,
+        "focus": true,
+        "sense": "愛惜"
+      },
+      {
+        "sentence": "勝負之數",
+        "starts": [
+          3
+        ],
+        "term": "數",
+        "meaning": "命數、命運",
+        "added": true
+      },
+      {
         "sentence": "當與秦相較",
         "starts": [
           0
         ],
         "term": "當",
-        "meaning": "倘若"
+        "meaning": "倘若",
+        "sense": "倘若"
+      },
+      {
+        "sentence": "或未易量",
+        "starts": [
+          0
+        ],
+        "term": "或",
+        "meaning": "或許",
+        "added": true,
+        "focus": true,
+        "sense": "或許"
       },
       {
         "sentence": "或未易量",
@@ -2449,12 +4649,53 @@
         "meaning": "禮待"
       },
       {
-        "sentence": "并力西嚮",
+        "sentence": "幷力西嚮",
         "starts": [
           3
         ],
         "term": "嚮",
-        "meaning": "面向"
+        "meaning": "面向",
+        "sense": "面向"
+      },
+      {
+        "sentence": "日削月割",
+        "starts": [
+          0
+        ],
+        "term": "日",
+        "meaning": "每天",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "日削月割",
+        "starts": [
+          2
+        ],
+        "term": "月",
+        "meaning": "每月",
+        "added": true
+      },
+      {
+        "sentence": "為國者無使為積威之所劫哉",
+        "starts": [
+          0
+        ],
+        "term": "為",
+        "meaning": "治理",
+        "added": true,
+        "focus": true,
+        "sense": "治理"
+      },
+      {
+        "sentence": "為積威之所劫哉",
+        "starts": [
+          5
+        ],
+        "term": "劫",
+        "meaning": "脅迫、威嚇",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "而從六國破亡之故事",
@@ -2462,7 +4703,8 @@
           1
         ],
         "term": "從",
-        "meaning": "依循"
+        "meaning": "依循",
+        "sense": "依循"
       },
       {
         "sentence": "而從六國破亡之故事",
@@ -2504,6 +4746,17 @@
         "meaning": "洗衣"
       },
       {
+        "sentence": "蓮動下漁舟",
+        "starts": [
+          2
+        ],
+        "term": "下",
+        "meaning": "順流而下",
+        "added": true,
+        "focus": true,
+        "sense": "順流而下"
+      },
+      {
         "sentence": "隨意春芳歇",
         "starts": [
           0
@@ -2514,10 +4767,29 @@
       {
         "sentence": "隨意春芳歇",
         "starts": [
+          2
+        ],
+        "term": "春芳",
+        "meaning": "春天的花草",
+        "added": true
+      },
+      {
+        "sentence": "隨意春芳歇",
+        "starts": [
           4
         ],
         "term": "歇",
         "meaning": "消歇"
+      },
+      {
+        "sentence": "王孫自可留",
+        "starts": [
+          2
+        ],
+        "term": "自",
+        "meaning": "自然、盡可",
+        "added": true,
+        "sense": "自然、盡可"
       }
     ]
   },
@@ -2525,6 +4797,24 @@
     "unit": "yuexia-duzhuo",
     "title": "月下獨酌",
     "rows": [
+      {
+        "sentence": "獨酌無相親",
+        "starts": [
+          1
+        ],
+        "term": "酌",
+        "meaning": "飲酒",
+        "added": true
+      },
+      {
+        "sentence": "獨酌無相親",
+        "starts": [
+          3
+        ],
+        "term": "相親",
+        "meaning": "可互相親近的人",
+        "added": true
+      },
       {
         "sentence": "月既不解飲",
         "starts": [
@@ -2539,7 +4829,8 @@
           1
         ],
         "term": "徒",
-        "meaning": "只是"
+        "meaning": "只是",
+        "sense": "只是"
       },
       {
         "sentence": "暫伴月將影",
@@ -2547,7 +4838,18 @@
           3
         ],
         "term": "將",
-        "meaning": "和"
+        "meaning": "和",
+        "sense": "和"
+      },
+      {
+        "sentence": "行樂須及春",
+        "starts": [
+          2
+        ],
+        "term": "須",
+        "meaning": "應當",
+        "added": true,
+        "focus": true
       },
       {
         "sentence": "行樂須及春",
@@ -2558,7 +4860,16 @@
         "meaning": "趁着"
       },
       {
-        "sentence": "永結無情游",
+        "sentence": "醒時同交歡",
+        "starts": [
+          3
+        ],
+        "term": "交歡",
+        "meaning": "一同歡樂",
+        "added": true
+      },
+      {
+        "sentence": "永結無情遊",
         "starts": [
           1
         ],
@@ -2596,12 +4907,65 @@
     "title": "登樓",
     "rows": [
       {
+        "sentence": "花近高樓傷客心",
+        "starts": [
+          4
+        ],
+        "term": "傷",
+        "meaning": "使……悲傷",
+        "added": true
+      },
+      {
+        "sentence": "萬方多難此登臨",
+        "starts": [
+          0
+        ],
+        "term": "萬方",
+        "meaning": "天下各地",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "北極朝廷終不改",
+        "starts": [
+          4
+        ],
+        "term": "終",
+        "meaning": "終究",
+        "added": true,
+        "focus": true,
+        "sense": "終究"
+      },
+      {
+        "sentence": "西山寇盜莫相侵",
+        "starts": [
+          4
+        ],
+        "term": "莫",
+        "meaning": "不要",
+        "added": true,
+        "focus": true,
+        "sense": "不要"
+      },
+      {
+        "sentence": "可憐後主還祠廟",
+        "starts": [
+          0
+        ],
+        "term": "可憐",
+        "meaning": "可惜、可歎",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "可憐後主還祠廟",
         "starts": [
           4
         ],
         "term": "還",
-        "meaning": "仍然"
+        "meaning": "仍然",
+        "focus": true,
+        "sense": "仍然"
       },
       {
         "sentence": "日暮聊為梁甫吟",
@@ -2609,7 +4973,13 @@
           2
         ],
         "term": "聊",
-        "meaning": "暫且"
+        "meaning": "姑且、暫且",
+        "exam": [
+          2026,
+          1,
+          "ii"
+        ],
+        "focus": true
       }
     ]
   },
@@ -2617,6 +4987,35 @@
     "unit": "niannujiao-chibihuaigu",
     "title": "念奴嬌‧赤壁懷古",
     "rows": [
+      {
+        "sentence": "浪淘盡",
+        "starts": [
+          1
+        ],
+        "term": "淘盡",
+        "meaning": "沖洗淨盡",
+        "added": true
+      },
+      {
+        "sentence": "人道是",
+        "starts": [
+          1
+        ],
+        "term": "道",
+        "meaning": "說",
+        "added": true,
+        "focus": true,
+        "sense": "說"
+      },
+      {
+        "sentence": "一時多少豪傑",
+        "starts": [
+          0
+        ],
+        "term": "一時",
+        "meaning": "當時",
+        "added": true
+      },
       {
         "sentence": "檣櫓灰飛煙滅",
         "starts": [
@@ -2634,12 +5033,37 @@
         "meaning": "船槳"
       },
       {
+        "sentence": "故國神遊",
+        "starts": [
+          0
+        ],
+        "term": "故國",
+        "meaning": "昔日的古戰場",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "故國神遊",
+        "starts": [
+          2
+        ],
+        "term": "神遊",
+        "meaning": "在想像中遊歷",
+        "added": true
+      },
+      {
         "sentence": "早生華髮",
         "starts": [
           2
         ],
         "term": "華",
-        "meaning": "花白"
+        "meaning": "花白",
+        "exam": [
+          2024,
+          1,
+          "iii"
+        ],
+        "focus": true
       },
       {
         "sentence": "一尊還酹江月",
@@ -2672,6 +5096,17 @@
         "meaning": "突然"
       },
       {
+        "sentence": "乍煖還寒",
+        "starts": [
+          2
+        ],
+        "term": "還",
+        "meaning": "又",
+        "added": true,
+        "focus": true,
+        "sense": "又"
+      },
+      {
         "sentence": "最難將息",
         "starts": [
           2
@@ -2688,12 +5123,41 @@
         "meaning": "抵擋"
       },
       {
+        "sentence": "憔悴損",
+        "starts": [
+          2
+        ],
+        "term": "損",
+        "meaning": "極、甚",
+        "added": true,
+        "focus": true
+      },
+      {
         "sentence": "如今有誰堪摘",
         "starts": [
           4
         ],
         "term": "堪",
         "meaning": "想要"
+      },
+      {
+        "sentence": "獨自怎生得黑",
+        "starts": [
+          2
+        ],
+        "term": "怎生",
+        "meaning": "怎樣",
+        "added": true,
+        "focus": true
+      },
+      {
+        "sentence": "更兼細雨",
+        "starts": [
+          0
+        ],
+        "term": "更兼",
+        "meaning": "加上",
+        "added": true
       },
       {
         "sentence": "這次第",
@@ -2718,12 +5182,22 @@
     "title": "青玉案‧元夕",
     "rows": [
       {
-        "sentence": "眾裏尋他千百度",
+        "sentence": "笑語盈盈暗香去",
+        "starts": [
+          2
+        ],
+        "term": "盈盈",
+        "meaning": "儀態美好、微笑含情的樣子",
+        "added": true
+      },
+      {
+        "sentence": "眾裏尋他千百度",
         "starts": [
           6
         ],
-        "term": "度",
-        "meaning": "次"
+        "term": "度",
+        "meaning": "次",
+        "sense": "次"
       },
       {
         "sentence": "驀然迴首",
@@ -2732,6 +5206,26 @@
         ],
         "term": "驀",
         "meaning": "突然"
+      },
+      {
+        "sentence": "驀然迴首",
+        "starts": [
+          2
+        ],
+        "term": "迴首",
+        "meaning": "回頭",
+        "added": true
+      },
+      {
+        "sentence": "那人卻在",
+        "starts": [
+          2
+        ],
+        "term": "卻",
+        "meaning": "竟然、原來",
+        "added": true,
+        "focus": true,
+        "sense": "竟然、原來"
       },
       {
         "sentence": "燈火闌珊處",

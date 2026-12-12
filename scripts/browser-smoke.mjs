@@ -296,9 +296,20 @@ try {
   await searchPage.goto(`${baseURL}/#/search`, { waitUntil: "networkidle" });
   await waitForTitle(searchPage, "字詞");
   await searchPage.locator("#vocab-unit").waitFor();
-  check(await searchPage.locator(".vocab-section tbody tr").count() === 329, "complete DSE vocabulary table");
+  check(await searchPage.locator(".vocab-section tbody tr").count() === 550, "complete DSE vocabulary table");
+  for (const [kind, count] of [["original",329],["added",221],["exam",28],["focus",196],["all",550]]) {
+    await searchPage.click(`[data-kind="${kind}"]`);
+    check(await searchPage.locator(".vocab-section tbody tr").count() === count, "vocabulary filter " + kind);
+  }
+  await searchPage.getByRole("link", {name:"一詞多義",exact:true}).click();
+  await searchPage.selectOption("#sense-word","顧");
+  check(await searchPage.locator(".sense-row").count() === 4, "顧 has four contextual senses");
+  await searchPage.click("#sense-mask");
+  await searchPage.locator(".sense-meaning summary").first().click();
+  check(await searchPage.locator(".sense-row details[open]").count() === 1, "reveal one sense");
+  await searchPage.getByRole("link", {name:"篇章字詞表",exact:true}).click();
   await searchPage.selectOption("#vocab-unit", "chushibiao");
-  check(await searchPage.locator(".vocab-section tbody tr").count() === 51, "individual chapter filtering");
+  check(await searchPage.locator(".vocab-section tbody tr").count() === 78, "individual chapter filtering");
   await searchPage.fill("#vocab-filter", "志氣");
   await searchPage.click("#vocab-hide");
   await searchPage.locator("#vocab-list summary").first().click();

@@ -59,12 +59,13 @@ const TextSearch = (() => {
     });
   }
 
-  function heading(table) {
+  function heading(table, compare = false) {
     return `<header class="text-search-head">
       <p class="section-kicker">指定文言篇章</p>
       <h1 class="page-title">字詞</h1>
       <nav class="vocab-switch" aria-label="字詞功能">
-        <a href="#/search" ${table ? 'aria-current="page"' : ''}>篇章字詞表</a>
+        <a href="#/search" ${table && !compare ? 'aria-current="page"' : ''}>篇章字詞表</a>
+        <a href="#/search?view=compare" ${compare ? 'aria-current="page"' : ''}>一詞多義</a>
         <a href="#/search?view=original" ${table ? '' : 'aria-current="page"'}>跨篇章搜尋</a>
       </nav>
     </header>`;
@@ -80,9 +81,73 @@ const TextSearch = (() => {
     return html + esc(row.sentence.slice(cursor));
   }
 
+  function examLink(row, id) {
+    if (!row.exam) return "";
+    const [year, number, part] = row.exam;
+    return `<a class="vocab-year" href="#/public-exams/${year}?text=${encodeURIComponent(id)}">${year} 年 第 ${number} 題${part ? "（"+esc(part)+"）" : ""} ↗</a>`;
+  }
+
+  function comparison(root, groups, names, query) {
+    const index = new Map();
+    for (const group of groups) for (const row of group.rows) {
+      if (!row.sense) continue;
+      if (!index.has(row.term)) index.set(row.term, new Map());
+      const senses = index.get(row.term);
+      if (!senses.has(row.sense)) senses.set(row.sense, []);
+      senses.get(row.sense).push({row, group});
+    }
+    const terms = [...index.keys()].sort((a,b) => index.get(b).size - index.get(a).size);
+    let active = index.has(query.word) ? query.word : "顧";
+    let masked = query.mask === "1";
+    root.innerHTML = `
+      <div class="sense-tools">
+        <label>選擇字詞<select id="sense-word">${terms.map(w => `<option value="${esc(w)}">${esc(w)}（${index.get(w).size} 義）</option>`).join("")}</select></label>
+        <button class="btn btn-secondary" id="sense-mask" type="button"></button>
+      </div>
+      <div class="sense-quick">常見比較 ${["顧","負","或","所以","固","引","去","患"].map(w=>`<button type="button" data-word="${w}">${w}</button>`).join("")}</div>
+      <div id="sense-list" aria-live="polite"></div>
+      <details class="sense-index"><summary>全部比較字詞（${terms.length}）</summary>${terms.map(w=>`<button type="button" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</details>`;
+    const select = root.querySelector("select"), toggle = root.querySelector("#sense-mask");
+    function draw() {
+      select.value = active;
+      const senses = index.get(active);
+      toggle.textContent = masked ? "顯示全部字義" : "遮住字義";
+      toggle.setAttribute("aria-pressed", String(masked));
+      root.querySelectorAll("[data-word]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.word === active)));
+      const url = new URLSearchParams({view:"compare",word:active});
+      if (masked) url.set("mask","1");
+      window.history.replaceState(null,"","#/search?"+url);
+      root.querySelector("#sense-list").innerHTML = `<section class="vocab-section">
+        <div class="vocab-heading"><h2>${esc(active)}　<small>${senses.size} 種用法</small></h2>
+        <a href="#/search?q=${encodeURIComponent(active)}">搜尋全文 →</a></div>
+        ${[...senses].map(([sense,examples],i)=>`<article class="sense-row">
+          <div class="sense-meaning"><span>${String(i+1).padStart(2,"0")}</span>
+            ${masked ? `<details><summary>查看字義</summary>${esc(sense)}</details>` : esc(sense)}</div>
+          <div>${examples.map(({row,group})=>`<div class="sense-example">
+            <div>${excerpt(row)}</div>
+            <a href="#/unit/${esc(group.unit)}/text">${esc(group.unit === "lunyu-renxiaojunzi" ? group.title : names.get(group.unit))} →</a>
+            ${examLink(row,group.unit)}
+          </div>`).join("")}</div>
+        </article>`).join("")}</section>`;
+    }
+    select.onchange=()=>{ active=select.value; draw(); };
+    toggle.onclick=()=>{ masked=!masked; draw(); };
+    root.addEventListener("click",e=>{
+      const button=e.target.closest("[data-word]");
+      if(!button) return;
+      active=button.dataset.word;
+      draw();
+      if(button.closest(".sense-index")) {
+        select.focus({preventScroll:true});
+        root.scrollIntoView({block:"start"});
+      }
+    });
+    draw();
+  }
+
   async function glossary(units, query) {
     App.mount(`<div class="text-search-page" id="text-search-page">
-      ${heading(true)}
+      ${heading(true, query.view === "compare")}
       <section class="vocab-directory" aria-label="DSE 十二篇字詞表">
         <p role="status">正在載入字詞表…</p>
       </section>
@@ -98,6 +163,8 @@ const TextSearch = (() => {
       return;
     }
     if (!root.isConnected) return;
+    const names = new Map(units.map(u => [u.id, u.title]));
+    if (query.view === "compare") return comparison(root, groups, names, query);
     const total = groups.reduce((n, g) => n + g.rows.length, 0);
     root.innerHTML = `
       <div class="vocab-tools">
@@ -107,21 +174,33 @@ const TextSearch = (() => {
         <label>篩選字詞表<input type="search" id="vocab-filter" maxlength="80" placeholder="輸入字詞、例句或字義"></label>
         <button type="button" class="btn btn-secondary" id="vocab-hide" aria-pressed="false">遮住字義</button>
       </div>
-      <p class="vocab-guide">點按字詞可搜尋各篇原文。遮住字義後，逐項揭曉答案。</p>
+      <div class="vocab-types" role="group" aria-label="字詞類別">
+        <button type="button" data-kind="all">全部</button>
+        <button type="button" data-kind="exam">歷屆曾考</button>
+        <button type="button" data-kind="focus">重點字詞</button>
+        <button type="button" data-kind="added">補充字詞</button>
+        <button type="button" data-kind="original">原表</button>
+      </div>
+      <p class="vocab-guide">點按字詞搜尋全文，按「比較」對照不同用法。★ 表示建議優先溫習，年份連至該篇公開試題。</p>
       <div class="vocab-info"><span role="status" id="vocab-count"></span>
         <button type="button" id="vocab-reset">重設篩選</button>
       </div>
       <div id="vocab-list"></div>`;
     const unit = root.querySelector("select"), filter = root.querySelector("input");
     const hide = root.querySelector("#vocab-hide"), list = root.querySelector("#vocab-list");
-    const names = new Map(units.map(u => [u.id, u.title]));
+
     unit.value = names.has(query.book) ? query.book : "";
     filter.value = (query.filter || "").slice(0,80);
     let masked = query.mask === "1";
 
+    const types = [...root.querySelectorAll("[data-kind]")];
+    let kind = types.some(b => b.dataset.kind === query.kind) ? query.kind : "all";
+    types.forEach(b => b.onclick = () => { kind = b.dataset.kind; refresh(); });
     function refresh() {
+      types.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.kind === kind)));
       const keyword = filter.value.trim().normalize();
       const params = new URLSearchParams();
+      if (kind !== "all") params.set("kind",kind);
       if (unit.value) params.set("book", unit.value);
       if (keyword) params.set("filter", keyword);
       if (masked) params.set("mask", "1");
@@ -131,7 +210,10 @@ const TextSearch = (() => {
       let count = 0;
       list.innerHTML = groups.map(group => {
         if (unit.value && group.unit !== unit.value) return "";
-        const rows = group.rows.filter(r => [r.sentence, r.meaning].some(s => s.normalize().includes(keyword)));
+        const rows = group.rows.filter(r => {
+          if (kind === "original" ? r.added : kind !== "all" && !r[kind]) return false;
+          return [r.sentence, r.meaning].some(s => s.normalize().includes(keyword));
+        });
         if (!rows.length) return "";
         count += rows.length;
         const title = group.unit === "lunyu-renxiaojunzi" ? "論語 · " + group.title : names.get(group.unit);
@@ -143,8 +225,10 @@ const TextSearch = (() => {
             <tbody>${rows.map(r => `<tr>
               <th scope="row">${r.titleOnly
                 ? `<a href="#/unit/${esc(group.unit)}/text" aria-label="篇題用字，閱讀${esc(title)}">${esc(r.term)}</a>`
-                : `<a href="#/search?q=${encodeURIComponent(r.term.normalize())}" aria-label="搜尋「${esc(r.term)}」的原文用例">${esc(r.term)}</a>`}</th>
-              <td>${excerpt(r)}</td>
+                : `<a href="#/search?q=${encodeURIComponent(r.term.normalize())}" aria-label="搜尋「${esc(r.term)}」的原文用例">${esc(r.term)}</a>`}
+                ${r.focus ? '<span class="vocab-star" aria-label="重點字詞">★</span>' : ''}
+                ${r.sense ? `<a class="vocab-compare" href="#/search?view=compare&word=${encodeURIComponent(r.term)}${masked ? "&mask=1" : ""}" aria-label="比較「${esc(r.term)}」的不同用法">比較</a>` : ''}</th>
+              <td>${excerpt(r)}${examLink(r,group.unit)}</td>
               <td>${masked ? `<details><summary>查看字義</summary>${esc(r.meaning)}</details>` : esc(r.meaning)}</td>
             </tr>`).join("")}</tbody>
           </table>
@@ -156,7 +240,7 @@ const TextSearch = (() => {
     filter.addEventListener("input", e => { if (!e.isComposing) refresh(); });
     filter.addEventListener("compositionend", refresh);
     hide.onclick = () => { masked = !masked; refresh(); };
-    root.querySelector("#vocab-reset").onclick = () => { unit.value = filter.value = ""; refresh(); };
+    root.querySelector("#vocab-reset").onclick = () => { kind = "all"; unit.value = filter.value = ""; refresh(); };
     refresh();
   }
 

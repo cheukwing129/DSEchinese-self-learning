@@ -55,3 +55,25 @@ const actual = search.findInText(lianpo, "故");
 assert(actual.find((row) => row.sentence.includes("一璧之故逆"))?.notes.some((note) => note.explanation.includes("原因、緣故")));
 assert(actual.find((row) => row.sentence.includes("故臣復取璧"))?.notes.some((note) => note.explanation === "因此。"));
 console.log(`Text search passed: occurrence-specific glosses, literal matching, escaping and ${checked} complete-corpus comparisons across ${units.length} works.`);
+
+const glossary = JSON.parse(fs.readFileSync("data/dse-vocabulary.json", "utf8"));
+const entries = glossary.flatMap(group => group.rows);
+const comparisons = new Map();
+const examParts = new Set();
+for (const row of entries) {
+  assert(row.term && row.meaning && row.starts.length, row.sentence);
+  for (const start of row.starts) assert(row.sentence.startsWith(row.term, start), row.sentence);
+  if (row.sense) {
+    if (!comparisons.has(row.term)) comparisons.set(row.term, new Set());
+    comparisons.get(row.term).add(row.sense);
+  }
+  if (row.exam) {
+    const part = row.exam.join("/");
+    assert(!examParts.has(part), part);
+    examParts.add(part);
+  }
+}
+for (const [term, senses] of comparisons) assert(senses.size >= 2, term);
+assert.equal(new Set(glossary.map(group => group.unit)).size, units.length);
+assert(entries.length >= 550 && comparisons.size >= 65 && examParts.size >= 28);
+console.log(`Glossary passed: ${entries.length} entries, ${comparisons.size} comparisons, ${examParts.size} exam parts.`);

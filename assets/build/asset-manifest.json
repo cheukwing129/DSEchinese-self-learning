@@ -64,9 +64,9 @@
     },
     "app": {
       "source": "js/app.js",
-      "path": "/assets/build/app.bba3c1b9e99c.js",
-      "hash": "bba3c1b9e99c",
-      "sha256": "bba3c1b9e99c7fc62ad1253fe097658f01b6b278b314b505a289fcd08a2e3529"
+      "path": "/assets/build/app.532bbacda28a.js",
+      "hash": "532bbacda28a",
+      "sha256": "532bbacda28afd45b9fa73e7f432d00fa98d6df47205ce2829bc2cf9c282967f"
     },
     "content": {
       "source": "js/content-renderer.js",
@@ -88,15 +88,15 @@
     },
     "textSearch": {
       "source": "js/text-search.js",
-      "path": "/assets/build/text-search.48677dd658e2.js",
-      "hash": "48677dd658e2",
-      "sha256": "48677dd658e2aebc1f284ee7822b18909c58c479761d2abf8523ec485f00f953"
+      "path": "/assets/build/text-search.9646c61e13af.js",
+      "hash": "9646c61e13af",
+      "sha256": "9646c61e13afeabc3d72ec485436b4c7a76a7ee3e88603148ff04b708fe58799"
     },
     "textSearchStyle": {
       "source": "css/text-search.css",
-      "path": "/assets/build/text-search-style.2c83a9013996.css",
-      "hash": "2c83a9013996",
-      "sha256": "2c83a901399665822232aecd6672c4bcd48811ee101f4ad2c64214c397cf0925"
+      "path": "/assets/build/text-search-style.9729147e0a17.css",
+      "hash": "9729147e0a17",
+      "sha256": "9729147e0a17dd989767bcb356d941d52409cc330345e97b5b305078d7afcc36"
     }
   }
 }

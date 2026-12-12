@@ -97,3 +97,40 @@
   .vocab-section table,.vocab-section tbody td:first-of-type {font-size:16px}
   .vocab-info,.vocab-section summary {font-size:14px}
 }
+
+/* Contextual meanings and exam references */
+.vocab-types,.sense-quick,.sense-tools {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.vocab-types button,.sense-quick button,.sense-index button {
+  cursor:pointer;font:inherit;font-size:15px;border:1px solid #cbd9e3;border-radius:10px;
+  background:#fff;color:#244966;padding:8px 14px;min-height:40px
+}
+.vocab-directory button[aria-pressed="true"] {background:#193a56;color:white;border-color:#193a56}
+.vocab-star {font-size:13px;color:#96611a;margin-left:4px}
+.vocab-section tbody th .vocab-compare,.vocab-year {
+  font:600 14px/1.6 var(--font-body,sans-serif);color:#245d67;display:block;
+  width:fit-content;margin-top:4px;text-decoration:none
+}
+.vocab-section tbody th .vocab-compare {border:1px solid #cadde1;padding:3px 9px;border-radius:8px}
+.vocab-year:hover,.vocab-section tbody th .vocab-compare:hover {text-decoration:underline}
+.vocab-directory {scroll-margin-top:145px}
+.sense-tools {align-items:end;justify-content:space-between}
+.sense-tools label {display:grid;gap:5px;font-size:15px;color:#43586c;flex:1;max-width:380px}
+.sense-tools select {min-width:0;width:100%;font:inherit;font-size:17px;background:white;border:1px solid #bacbd7;border-radius:12px;padding:10px}
+.sense-row {display:grid;grid-template-columns:30% minmax(0,1fr);gap:16px;padding:18px 22px;border-top:1px solid #dbe5ea}
+.sense-meaning {display:flex;gap:12px;font-size:18px;font-weight:650;color:#193a56}
+.sense-meaning>span {font:italic 22px Georgia;color:#916324}
+.sense-example {font:19px/1.7 var(--font-display)}
+.sense-example+.sense-example {border-top:1px dashed #cddbe2;padding-top:10px;margin-top:10px}
+.sense-example a {color:#315b73;font:15px/1.6 var(--font-body,sans-serif);display:inline-block;margin-right:14px}
+.sense-index summary {font-weight:650;cursor:pointer;margin-bottom:10px}
+.sense-index button {margin:3px}
+@media(max-width:680px){
+  .vocab-switch {justify-content:space-between;gap:2px}
+  .vocab-switch a {font-size:15px;padding:10px 1px}
+  .vocab-types,.sense-quick {gap:5px}
+  .vocab-types button,.sense-quick button {font-size:14px;padding:6px 9px}
+  .vocab-section tbody th .vocab-compare {padding:4px;font-size:13px}
+  .sense-row {grid-template-columns:1fr;padding:14px;gap:8px}
+  .sense-tools button {padding:9px;font-size:14px}
+  .sense-example {font-size:18px}
+}
