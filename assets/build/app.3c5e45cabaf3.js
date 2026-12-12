@@ -15,7 +15,7 @@ const App = (() => {
     contentStudy: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/study-style.5921f103ff1e.css" },
     contentProgress: { script: "/assets/build/content-renderer.1ccc8ac1511d.js", style: "/assets/build/progress-style.65bc97eac7d1.css" },
     progressAnalytics: "/assets/build/progress-analytics.2de6dccfcf75.js",
-    textSearch: { script: "/assets/build/text-search.9646c61e13af.js", style: "/assets/build/text-search-style.9729147e0a17.css" },
+    textSearch: { script: "/assets/build/text-search.9646c61e13af.js", style: "/assets/build/text-search-style.9729147e0a17.css", jsAlt: "/js/text-search.js?v=9646c61e13af", cssAlt: "/css/text-search.css?v=9729147e0a17" },
     questions: { script: "/assets/build/question-engine.686482b85cc0.js", style: "/assets/build/questions-style.69b94a742f77.css" },
     memorisation: "/assets/build/memorisation-engine.049cad9a7a0f.js"
   });
@@ -90,10 +90,16 @@ const App = (() => {
     return Promise.all([...new Set(names)].map((name) => {
       const module = UI_MODULES[name];
       if (!module) return Promise.reject(new Error(`未知介面模組「${name}」。`));
-      const descriptor = typeof module === "string" ? { script: module, style: null } : module;
+      const desc = typeof module === "string" ? { script: module, style: null } : module;
       return Promise.all([
-        descriptor.style ? loadStyleCached(descriptor.style) : Promise.resolve(),
-        loadScriptCached(descriptor.script)
+        desc.style ? loadStyleCached(desc.style).catch(error => {
+          if (!desc.cssAlt) throw error;
+          return loadStyleCached(desc.cssAlt);
+        }) : Promise.resolve(),
+        loadScriptCached(desc.script).catch(error => {
+          if (!desc.jsAlt) throw error;
+          return loadScriptCached(desc.jsAlt);
+        })
       ]);
     }));
   }

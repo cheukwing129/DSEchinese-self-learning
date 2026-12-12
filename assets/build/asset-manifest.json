@@ -64,9 +64,9 @@
     },
     "app": {
       "source": "js/app.js",
-      "path": "/assets/build/app.532bbacda28a.js",
-      "hash": "532bbacda28a",
-      "sha256": "532bbacda28afd45b9fa73e7f432d00fa98d6df47205ce2829bc2cf9c282967f"
+      "path": "/assets/build/app.3c5e45cabaf3.js",
+      "hash": "3c5e45cabaf3",
+      "sha256": "3c5e45cabaf327ade84f85d4d66c7735d91cafa7ae4371c2aa198ecb8894a51d"
     },
     "content": {
       "source": "js/content-renderer.js",

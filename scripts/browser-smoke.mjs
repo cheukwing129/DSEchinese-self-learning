@@ -291,6 +291,13 @@ try {
   await page.locator("#cloze-check-btn").waitFor({ state: "visible", timeout: 3000 });
 
   // Search runs in its own page so core-route lazy-load counts stay independent.
+  // A cached shell may reference files missing during a deployment.
+  const recoveryPage = await context.newPage();
+  await recoveryPage.route(/\/assets\/build\/text-search(-style)?\.[a-f0-9]{12}\.(css|js)$/, route => route.abort());
+  await recoveryPage.goto(`${baseURL}/#/search?view=compare`, { waitUntil: "networkidle" });
+  await recoveryPage.locator(".sense-quick").waitFor({ timeout: 4000 });
+  check(await recoveryPage.locator("link[href*='css/text-search.css']").count() === 1, "search stylesheet fallback");
+  await recoveryPage.close();
   const searchPage = await context.newPage();
   searchPage.on("pageerror", (error) => fail(`search runtime error: ${error.message}`));
   await searchPage.goto(`${baseURL}/#/search`, { waitUntil: "networkidle" });
